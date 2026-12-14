@@ -8,10 +8,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - +1 Loot Evo",
+    Title = "Virex - +1 Loot Evo",
     Icon = "flame",
-    Author = "Kryvex",
-    Folder = "KryvexLootEvo",
+    Author = "By WozzyLaco",
+    Folder = "VirexLootEvo",
     Theme = "Dark",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
