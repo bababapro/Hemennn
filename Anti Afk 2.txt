@@ -18,7 +18,7 @@ end)
 
 -- ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "KryvexAFK_Panel"
+ScreenGui.Name = "VirexAfk_Panel"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
 
@@ -93,7 +93,7 @@ local TitleLabel = Instance.new("TextLabel")
 TitleLabel.Size = UDim2.new(1, -30, 1, 0)
 TitleLabel.Position = UDim2.new(0, 26, 0, 0)
 TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "KRYVEX // AFK"
+TitleLabel.Text = "VIREX // AFK"
 TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 TitleLabel.Font = Enum.Font.GothamBlack
 TitleLabel.TextSize = 15
