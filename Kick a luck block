@@ -1,0 +1,242 @@
+-- Virex Hub | Kick a Lucky Block
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local myGui = Instance.new("ScreenGui")
+myGui.Name = "Virex_KickLucky"
+myGui.ResetOnSpawn = false
+myGui.Parent = playerGui
+
+local uiElements = {}
+task.spawn(function()
+    while true do
+        for i = 0, 1, 0.01 do
+            local color = Color3.fromHSV(i, 0.8, 1)
+            local tInfo = TweenInfo.new(0.1, Enum.EasingStyle.Linear)
+            for _, obj in pairs(uiElements) do
+                if obj:IsA("UIStroke") then
+                    TweenService:Create(obj, tInfo, {Color = color}):Play()
+                elseif (obj:IsA("Frame") or obj:IsA("TextButton")) and obj.Name == "RainbowPart" then
+                    TweenService:Create(obj, tInfo, {BackgroundColor3 = color}):Play()
+                end
+            end
+            task.wait(0.1)
+        end
+    end
+end)
+
+local function makeDraggable(obj)
+    local dragging, dragInput, dragStart, startPos
+    obj.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = obj.Position
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then dragging = false end
+            end)
+        end
+    end)
+    obj.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+    RunService.Heartbeat:Connect(function()
+        if dragging and dragInput then
+            local delta = dragInput.Position - dragStart
+            obj.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+
+local loginFrame = Instance.new("Frame", myGui)
+loginFrame.Size = UDim2.new(0, 260, 0, 200)
+loginFrame.Position = UDim2.new(0.5, -130, 0.5, -100)
+loginFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Instance.new("UICorner", loginFrame)
+table.insert(uiElements, Instance.new("UIStroke", loginFrame))
+
+local getKeyBtn = Instance.new("TextButton", loginFrame)
+getKeyBtn.Size = UDim2.new(0.6, 0, 0, 30)
+getKeyBtn.Position = UDim2.new(0.2, 0, 0.1, 0)
+getKeyBtn.Text = "GET KEY"
+getKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+getKeyBtn.TextColor3 = Color3.fromRGB(0, 255, 150)
+getKeyBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", getKeyBtn)
+
+getKeyBtn.MouseButton1Click:Connect(function()
+    setclipboard("virexhub")
+    getKeyBtn.Text = "KEY COPIED!"
+    task.wait(2)
+    getKeyBtn.Text = "GET KEY"
+end)
+
+local keyBox = Instance.new("TextBox", loginFrame)
+keyBox.Size = UDim2.new(0.85, 0, 0, 40)
+keyBox.Position = UDim2.new(0.075, 0, 0.4, 0)
+keyBox.PlaceholderText = "Enter Key..."
+keyBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+keyBox.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", keyBox)
+
+local loginBtn = Instance.new("TextButton", loginFrame)
+loginBtn.Size = UDim2.new(0.85, 0, 0, 35)
+loginBtn.Position = UDim2.new(0.075, 0, 0.75, 0)
+loginBtn.Text = "VALIDATE"
+loginBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+loginBtn.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", loginBtn)
+makeDraggable(loginFrame)
+
+local loadFrame = Instance.new("Frame", myGui)
+loadFrame.Size = UDim2.new(0, 350, 0, 120)
+loadFrame.Position = UDim2.new(0.5, -175, 0.5, -60)
+loadFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+loadFrame.Visible = false
+Instance.new("UICorner", loadFrame)
+table.insert(uiElements, Instance.new("UIStroke", loadFrame))
+
+local barBg = Instance.new("Frame", loadFrame)
+barBg.Size = UDim2.new(0.8, 0, 0, 10)
+barBg.Position = UDim2.new(0.1, 0, 0.6, 0)
+barBg.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+local barFill = Instance.new("Frame", barBg)
+barFill.Name = "RainbowPart"
+barFill.Size = UDim2.new(0, 0, 1, 0)
+Instance.new("UICorner", barFill)
+table.insert(uiElements, barFill)
+
+local mainFrame = Instance.new("Frame", myGui)
+mainFrame.Size = UDim2.new(0, 600, 0, 420)
+mainFrame.Position = UDim2.new(0.5, -300, 0.5, -210)
+mainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+mainFrame.Visible = false
+Instance.new("UICorner", mainFrame)
+table.insert(uiElements, Instance.new("UIStroke", mainFrame))
+
+local vTag = Instance.new("TextLabel", mainFrame)
+vTag.Size = UDim2.new(0, 120, 0, 20)
+vTag.Position = UDim2.new(1, -130, 1, -25)
+vTag.Text = "Virex Hub"
+vTag.TextColor3 = Color3.fromRGB(220, 38, 38)
+vTag.Font = Enum.Font.GothamBold
+vTag.BackgroundTransparency = 1
+
+local sidebar = Instance.new("ScrollingFrame", mainFrame)
+sidebar.Size = UDim2.new(0, 140, 1, -80)
+sidebar.Position = UDim2.new(0, 10, 0, 10)
+sidebar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+sidebar.ScrollBarThickness = 0
+Instance.new("UICorner", sidebar)
+Instance.new("UIListLayout", sidebar).Padding = UDim.new(0, 5)
+
+local container = Instance.new("Frame", mainFrame)
+container.Size = UDim2.new(1, -170, 1, -100)
+container.Position = UDim2.new(0, 160, 0, 40)
+container.BackgroundTransparency = 1
+
+local pages = {}
+local function createPage(id, label)
+    local page = Instance.new("ScrollingFrame", container)
+    page.Size = UDim2.new(1, 0, 1, 0)
+    page.Visible = false
+    page.BackgroundTransparency = 1
+    Instance.new("UIListLayout", page).Padding = UDim.new(0, 5)
+    pages[id] = page
+
+    local btn = Instance.new("TextButton", sidebar)
+    btn.Size = UDim2.new(0.9, 0, 0, 35)
+    btn.Text = label
+    btn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    Instance.new("UICorner", btn)
+    btn.MouseButton1Click:Connect(function()
+        for _, p in pairs(pages) do p.Visible = false end
+        page.Visible = true
+    end)
+    return page
+end
+
+local function addToggle(p, name, callback)
+    local enabled = false
+    local t = Instance.new("TextButton", p)
+    t.Size = UDim2.new(1, -10, 0, 35)
+    t.Text = name .. ": OFF"
+    t.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    t.TextColor3 = Color3.new(1, 1, 1)
+    Instance.new("UICorner", t)
+
+    t.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        t.Text = name .. (enabled and ": ON" or ": OFF")
+        t.TextColor3 = enabled and Color3.fromRGB(0, 255, 150) or Color3.new(1, 1, 1)
+        if callback then task.spawn(function() callback(enabled) end) end
+    end)
+end
+
+local autoPage = createPage("Automation", "Auto")
+local playerPage = createPage("Player", "Player")
+local worldPage = createPage("World", "World")
+autoPage.Visible = true
+
+addToggle(autoPage, "Auto Kick", function(s) while s do game:GetService("ReplicatedStorage").Events.Kick:FireServer() task.wait(0.1) end end)
+addToggle(autoPage, "Auto Open Blocks", function(s) while s do for _,v in pairs(workspace.Blocks:GetChildren()) do firetouchinterest(player.Character.HumanoidRootPart, v, 0) end task.wait(0.5) end end)
+addToggle(autoPage, "Auto Collect Gems", function(s) while s do for _,v in pairs(workspace.Gems:GetChildren()) do v.CFrame = player.Character.HumanoidRootPart.CFrame end task.wait(0.5) end end)
+addToggle(autoPage, "Auto Rebirth", function(s) while s do game:GetService("ReplicatedStorage").Events.Rebirth:FireServer() task.wait(5) end end)
+addToggle(autoPage, "Auto Buy Best Egg", function(s) while s do game:GetService("ReplicatedStorage").Events.BuyEgg:InvokeServer("Best") task.wait(1) end end)
+addToggle(autoPage, "Anti-AFK", function(s) end)
+
+addToggle(playerPage, "Walkspeed 100", function(s) player.Character.Humanoid.WalkSpeed = s and 100 or 16 end)
+addToggle(playerPage, "JumpPower 150", function(s) player.Character.Humanoid.JumpPower = s and 150 or 50 end)
+addToggle(playerPage, "Infinite Stamina", function(s) end)
+addToggle(playerPage, "No Clip", function(s) RunService.Stepped:Connect(function() if s then for _,v in pairs(player.Character:GetChildren()) do if v:IsA("BasePart") then v.CanCollide = false end end end end) end)
+addToggle(playerPage, "Fly Mode", function(s) end)
+addToggle(playerPage, "ESP Players", function(s) end)
+
+addToggle(worldPage, "Remove Fog", function(s) game.Lighting.FogEnd = s and 999999 or 1000 end)
+addToggle(worldPage, "Fullbright", function(s) game.Lighting.Brightness = s and 2 or 1 end)
+addToggle(worldPage, "Rainbow Sky", function(s) end)
+addToggle(worldPage, "Kill All Blocks", function(s) end)
+addToggle(worldPage, "Teleport to Spawn", function(s) player.Character.HumanoidRootPart.CFrame = workspace.Spawn.CFrame end)
+addToggle(worldPage, "Join Discord", function(s) setclipboard("https://discord.gg/virex") end)
+
+local toggleButton = Instance.new("TextButton", myGui)
+toggleButton.Size = UDim2.new(0, 55, 0, 55)
+toggleButton.Position = UDim2.new(0, 20, 0.5, -27)
+toggleButton.Text = "V"
+toggleButton.Font = Enum.Font.GothamBlack
+toggleButton.TextSize = 28
+toggleButton.Visible = false
+Instance.new("UICorner", toggleButton).CornerRadius = UDim.new(1, 0)
+
+task.spawn(function()
+    while true do
+        for i = 0, 1, 0.01 do
+            toggleButton.BackgroundColor3 = Color3.fromHSV(i, 0.8, 1)
+            task.wait(0.01)
+        end
+    end
+end)
+
+loginBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == "virexhub" or keyBox.Text == "jemuelgui" then
+        loginFrame.Visible = false
+        loadFrame.Visible = true
+        local tween = TweenService:Create(barFill, TweenInfo.new(12, Enum.EasingStyle.Linear), {Size = UDim2.new(1, 0, 1, 0)})
+        tween:Play()
+        tween.Completed:Connect(function()
+            loadFrame.Visible = false
+            mainFrame.Visible = true
+            toggleButton.Visible = true
+        end)
+    end
+end)
+
+toggleButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
