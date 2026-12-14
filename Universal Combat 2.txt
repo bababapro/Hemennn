@@ -1,4 +1,4 @@
--- Kryvex Hub | Universal Combat & Visuals (WindUI)
+-- Virex Hub | Universal Combat & Visuals (WindUI)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -7,10 +7,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Universal",
+    Title = "Virex - Universal",
     Icon = "eye",
-    Author = "Kryvex",
-    Folder = "KryvexUniversal",
+    Author = "Virex",
+    Folder = "VirexUniversal",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -27,7 +27,7 @@ local UniState = {
 local function clearESP()
     for _, plr in ipairs(Players:GetPlayers()) do
         if plr.Character then
-            local hl = plr.Character:FindFirstChild("KryvexESP")
+            local hl = plr.Character:FindFirstChild("VirexESP")
             if hl then hl:Destroy() end
         end
     end
@@ -36,11 +36,11 @@ end
 local function updateESP()
     for _, plr in ipairs(Players:GetPlayers()) do
         if plr ~= LocalPlayer and plr.Character then
-            local existing = plr.Character:FindFirstChild("KryvexESP")
+            local existing = plr.Character:FindFirstChild("VirexESP")
             if UniState.ESP then
                 if not existing then
                     local hl = Instance.new("Highlight")
-                    hl.Name = "KryvexESP"
+                    hl.Name = "VirexESP"
                     hl.FillColor = Color3.fromRGB(220, 38, 38)
                     hl.OutlineColor = Color3.fromRGB(255, 255, 255)
                     hl.FillTransparency = 0.5
