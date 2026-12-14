@@ -1,5 +1,5 @@
--- [[ KRYVEX | TFFA - Güvenli Versiyon ]] --
--- Rebranded by Kryvex
+-- [[ VIREX | TFFA - Güvenli Versiyon ]] --
+-- Rebranded by Virex
 
 -- ============================================================
 -- 1. GÜVENLİ UI YÜKLEME
@@ -29,15 +29,15 @@ for _, url in ipairs(UI_URLS) do
         break
     else
         uiError = tostring(result)
-        warn("[Kryvex] UI yüklenemedi: " .. uiError)
+        warn("[Virex] UI yüklenemedi: " .. uiError)
     end
 end
 
 if not module then
     -- Fallback: basit manuel UI
-    warn("[Kryvex] Tüm UI URL'leri başarısız. Basit UI oluşturuluyor...")
+    warn("[Virex] Tüm UI URL'leri başarısız. Basit UI oluşturuluyor...")
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "KryvexFallback"
+    ScreenGui.Name = "VirexFallback"
     ScreenGui.ResetOnSpawn = false
     ScreenGui.Parent = game:GetService("CoreGui")
 
@@ -51,7 +51,7 @@ if not module then
     local Title = Instance.new("TextLabel")
     Title.Size = UDim2.new(1, 0, 0, 40)
     Title.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
-    Title.Text = "Kryvex | TFFA (Fallback)"
+    Title.Text = "Virex | TFFA (Fallback)"
     Title.TextColor3 = Color3.new(1,1,1)
     Title.Font = Enum.Font.GothamBold
     Title.TextSize = 18
@@ -322,17 +322,17 @@ end
 local Window
 local ok, err = pcall(function()
     Window = module:CreateWindow({
-        Title = "  Kryvex | TFFA ",
+        Title = "  Virex | TFFA ",
         MinWidth = 560,
         MinHeight = 540,
     })
 end)
 
 if not ok or not Window then
-    warn("[Kryvex] CreateWindow başarısız: " .. tostring(err))
+    warn("[Virex] CreateWindow başarısız: " .. tostring(err))
     -- Fallback: sadece konsola yaz
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "KryvexError"
+    ScreenGui.Name = "VirexError"
     ScreenGui.ResetOnSpawn = false
     ScreenGui.Parent = game:GetService("CoreGui")
     local F = Instance.new("Frame")
@@ -348,14 +348,14 @@ if not ok or not Window then
     L.Font = Enum.Font.Gotham
     L.TextSize = 14
     L.TextWrapped = true
-    L.Text = "Kryvex yüklenemedi!\n\nHata: " .. tostring(err) .. "\n\nExecutor'ının loadstring ve HTTP desteğini kontrol et."
+    L.Text = "Virex yüklenemedi!\n\nHata: " .. tostring(err) .. "\n\nExecutor'ının loadstring ve HTTP desteğini kontrol et."
     L.Parent = F
     return
 end
 
 local autoFarmTab = Window:CreateTab("Auto Farm")
 local playerTab = Window:CreateTab("Player")
-local kryvexTab = Window:CreateTab("Kryvex")
+local virexTab = Window:CreateTab("Virex")
 
 -- ============================================================
 -- 7. AUTO FARM MANTIĞI
@@ -667,18 +667,18 @@ playerTab:AddDropdown("Select Mutations To Sell", v35, function(v) tbl10 = v end
 playerTab:AddDropdown("Select Animals To Sell", tbl8, function(v) tbl11 = v end)
 
 -- ============================================================
--- 10. KRYVEX SEKMESİ
+-- 10. VIREX SEKMESİ
 -- ============================================================
-kryvexTab:AddLabel("Kryvex | TFFA")
-kryvexTab:AddLabel("Version: 2.1 (Safe Mode)")
-kryvexTab:AddLabel("Yazar: kryvex.gg")
-kryvexTab:AddSeparator()
+virexTab:AddLabel("Virex | TFFA")
+virexTab:AddLabel("Version: 2.1 (Safe Mode)")
+virexTab:AddLabel("Yazar: virex.gg")
+virexTab:AddSeparator()
 
 local kFull = false
 local kAFK = false
 local kRespawn = false
 
-kryvexTab:AddToggle("Fullbright", function(s)
+virexTab:AddToggle("Fullbright", function(s)
     kFull = s
     if s then
         Lighting.Brightness = 3
@@ -693,7 +693,7 @@ kryvexTab:AddToggle("Fullbright", function(s)
     end
 end, false)
 
-kryvexTab:AddToggle("Anti-AFK", function(s)
+virexTab:AddToggle("Anti-AFK", function(s)
     kAFK = s
     if s then
         task.spawn(function()
@@ -712,7 +712,7 @@ kryvexTab:AddToggle("Anti-AFK", function(s)
     end
 end, false)
 
-kryvexTab:AddToggle("Auto Respawn", function(s)
+virexTab:AddToggle("Auto Respawn", function(s)
     kRespawn = s
     if s then
         task.spawn(function()
@@ -730,7 +730,7 @@ kryvexTab:AddToggle("Auto Respawn", function(s)
     end
 end, false)
 
-kryvexTab:AddButton("Discord'a Katıl", function()
-    setclipboard("https://discord.gg/kryvex")
-    print("[Kryvex] Discord linki panoya kopyalandı!")
+virexTab:AddButton("Discord Join", function()
+    setclipboard("https://discord.gg/Rh3nJEFHd")
+    print("[Virex] Discord linki panoya kopyalandı!")
 end)
