@@ -1,4 +1,4 @@
--- Kryvex Hub | Jailbird (WindUI)
+-- Virex Hub | Jailbird (WindUI)
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -10,10 +10,10 @@ local Camera = Workspace.CurrentCamera
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Jailbird",
+    Title = "Virex - Jailbird",
     Icon = "crosshair",
-    Author = "Kryvex",
-    Folder = "KryvexJailbird",
+    Author = "Virex",
+    Folder = "VirexJailbird",
     Theme = "Violet",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
