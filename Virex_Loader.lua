@@ -29,7 +29,7 @@ local SupportedGamesList = {
     {
         Name = "Muscle Legends",
         PlaceId = 3623096087,
-        URL = "https://github.com/WozzyLaco/Kryvex-Public/raw/refs/heads/main/Kryvexpublic.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Virex_ml.prometheusrust.lua.txt"
     },
     {
         Name = "Sell A Lemons",
@@ -75,22 +75,22 @@ local SupportedGamesList = {
     {
         Name = "+1 Clone Evolution",
         PlaceId = 120297898552393,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/1_Clone_Evulation.luraph.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/1_Clone_Evulation_2.goofyscator.lua.txt"
     },
     {
         Name = "+1 Tongue Escape",
         PlaceId = 122245938604556,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/1_Tongue_Espace.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/1_Tongue_Espace_2.goofyscator.lua.txt"
     },
     {
         Name = "+1 Loot Evo",
         PlaceId = 96033388567901,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/1_loot_Evo_5.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/1_loot_Evo_6.goofyscator.lua.txt"
     },
     {
         Name = "Anti AFK",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Anti_Afk_5.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Anti_Afk_6.goofyscator.lua.txt"
     },
     {
         Name = "Avatar Catalog",
@@ -100,37 +100,37 @@ local SupportedGamesList = {
     {
         Name = "Death Note",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Death_note_4.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Death_note_5.goofyscator.lua.txt"
     },
     {
         Name = "Escape Maze For Brainrots",
         PlaceId = 136255418982514,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Espace_Maze_For_Brainrots_5.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Espace_Maze_For_Brainrots_6.goofyscator.lua.txt"
     },
     {
         Name = "Illegal Soccer",
         PlaceId = 126987974021910,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Illegal_soccer_4.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Illegal_soccer_5.goofyscator.lua.txt"
     },
     {
         Name = "Jailbird",
         PlaceId = 14772802900,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Jailbird_3.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Jailbird_4.goofyscator.lua.txt"
     },
     {
         Name = "Lucky Block",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Lucky_block_3.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Lucky_block_4.ironbrew1.lua.txt"
     },
     {
         Name = "Murderers VS Sheriffs Duels",
         PlaceId = 12355337193,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Murderers_VS_Sheriffs_Duels_4.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Murderers_VS_Sheriffs_Duels_5.goofyscator.lua.txt"
     },
     {
         Name = "RIVALS",
         PlaceId = 17625359962,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/RIVALS_4.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/RIVALS_5.goofyscator.lua.txt"
     },
     {
         Name = "Auto Grinder",
@@ -145,27 +145,27 @@ local SupportedGamesList = {
     {
         Name = "Street Life Remastered",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Street_Life_Remastered_4.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Street_Life_Remastered_5.goofyscator.lua.txt"
     },
     {
         Name = "Strongman Simulator",
         PlaceId = 6766156863,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Strongman_simulator.luraph.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Strongman_simulator_2.goofyscator.lua.txt"
     },
     {
         Name = "TFFA",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Tffa_3.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Tffa_4.goofyscator.lua.txt"
     },
     {
         Name = "Tower of Hell",
         PlaceId = 1962086868,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Tower_of_hell.goofyscator.lua.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Tower_of_hell_2.goofyscator.lua.txt"
     },
     {
         Name = "Universal Combat",
         PlaceId = 0,
-        URL = "https://github.com/WozzyLaco/Kryvex-hub/raw/refs/heads/main/Universal_Combat_4.ironbrew1.lua%202.txt"
+        URL = "https://github.com/WozzyLaco/Virex/raw/refs/heads/main/Universal_Combat_5.goofyscator.lua.txt"
     }
 }
 
