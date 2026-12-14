@@ -10,10 +10,10 @@ local Camera = Workspace.CurrentCamera
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Murderers VS Sheriffs",
+    Title = "Virex - Murderers VS Sheriffs",
     Icon = "shield",
-    Author = "Kryvex",
-    Folder = "KryvexMvSDuels",
+    Author = "Virex",
+    Folder = "VirexMvSDuels",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
