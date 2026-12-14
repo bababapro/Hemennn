@@ -1,4 +1,4 @@
--- kryvex avatar catalog v1.1
+-- virex avatar catalog v1.1
 -- Put in StarterPlayerScripts for your own place, or run as a client LocalScript.
 
 local Players = game:GetService("Players")
@@ -9,15 +9,15 @@ local UserInputService = game:GetService("UserInputService")
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 
-local GUI_NAME = "KryvexAvatarCatalog"
+local GUI_NAME = "VirexAvatarCatalog"
 local existing = playerGui:FindFirstChild(GUI_NAME)
 if existing then
 	existing:Destroy()
 end
 
-local LOCAL_ACCESSORY_ATTRIBUTE = "KAC_AssetId"
-local LOCAL_GROUP_ATTRIBUTE = "KAC_Group"
-local LOCAL_BODY_ATTRIBUTE = "KAC_BodyVisual"
+local LOCAL_ACCESSORY_ATTRIBUTE = "VAC_AssetId"
+local LOCAL_GROUP_ATTRIBUTE = "VAC_Group"
+local LOCAL_BODY_ATTRIBUTE = "VAC_BodyVisual"
 local KORBLOX_RIGHT_LEG_ASSET = 139607718
 local AUTO_LOAD_REMOTE_FINITY = false
 
@@ -596,13 +596,13 @@ function setKorbloxLike(enabled)
 	end
 
 	local visualModel = Instance.new("Model")
-	visualModel.Name = "KAC_KorbloxRightLeg"
+	visualModel.Name = "VAC_KorbloxRightLeg"
 	visualModel:SetAttribute(LOCAL_BODY_ATTRIBUTE, "KorbloxRightLeg")
 	visualModel.Parent = character
 
 	local function prepClone(source, name)
 		local clone = source:Clone()
-		clone.Name = "KAC_" .. name
+		clone.Name = "VAC_" .. name
 		clone:SetAttribute(LOCAL_BODY_ATTRIBUTE, "KorbloxRightLeg")
 		clone.Anchored = false
 		clone.CanCollide = false
@@ -622,7 +622,7 @@ function setKorbloxLike(enabled)
 	local function weldClone(clone, targetPart, offset)
 		clone.CFrame = targetPart.CFrame * (offset or CFrame.new())
 		local weld = Instance.new("WeldConstraint")
-		weld.Name = "KAC_KorbloxWeld"
+		weld.Name = "VAC_KorbloxWeld"
 		weld.Part0 = clone
 		weld.Part1 = targetPart
 		weld.Parent = clone
@@ -768,7 +768,7 @@ make("TextLabel", {
 	Font = Enum.Font.GothamSemibold,
 	Position = UDim2.fromOffset(86, 0),
 	Size = UDim2.new(0, 210, 1, 0),
-	Text = "KRYVEX AVATAR V1.1",
+	Text = "VIREX AVATAR V1.1",
 	TextColor3 = theme.Text,
 	TextSize = 13,
 	TextXAlignment = Enum.TextXAlignment.Left,
@@ -781,7 +781,7 @@ local greeting = make("TextLabel", {
 	Font = Enum.Font.Gotham,
 	Position = UDim2.fromOffset(306, 0),
 	Size = UDim2.new(1, -360, 1, 0),
-	Text = greetingText .. ", " .. localPlayer.Name .. " - Kryvex catalog preview & apply.",
+	Text = greetingText .. ", " .. localPlayer.Name .. " - Virex catalog preview & apply.",
 	TextColor3 = theme.Muted,
 	TextSize = 12,
 	TextXAlignment = Enum.TextXAlignment.Left,
@@ -907,7 +907,7 @@ local status = make("TextLabel", {
 	Font = Enum.Font.Gotham,
 	Position = UDim2.fromOffset(310, 108),
 	Size = UDim2.new(1, -330, 0, 20),
-	Text = "Kryvex Catalog ready. Search items and apply locally.",
+	Text = "Virex Catalog ready. Search items and apply locally.",
 	TextColor3 = Color3.fromRGB(172, 178, 190),
 	TextSize = 12,
 	TextXAlignment = Enum.TextXAlignment.Left,
@@ -968,7 +968,7 @@ local previewTitle = make("TextLabel", {
 	Font = Enum.Font.GothamSemibold,
 	Position = UDim2.fromOffset(12, 10),
 	Size = UDim2.new(1, -24, 0, 20),
-	Text = "Kryvex Preview",
+	Text = "Virex Preview",
 	TextColor3 = theme.Text,
 	TextSize = 15,
 	TextXAlignment = Enum.TextXAlignment.Left,
@@ -1643,7 +1643,7 @@ local function tryBuildFinityPanel()
 		local finityWindow = Finity.new(true)
 		finityWindow.ChangeToggleKey(Enum.KeyCode.RightShift)
 
-		local searchCategory = finityWindow:Category("Kryvex Avatar")
+		local searchCategory = finityWindow:Category("Virex Avatar")
 		local searchSector = searchCategory:Sector("Catalog Search")
 		local bodySector = searchCategory:Sector("Body")
 		local appliedSector = searchCategory:Sector("Applied")
@@ -1656,7 +1656,7 @@ local function tryBuildFinityPanel()
 			Heads = "heads",
 		}
 
-		searchSector:Cheat("Label", "kryvex avatar v1.1")
+		searchSector:Cheat("Label", "virex avatar v1.1")
 		searchSector:Cheat("Dropdown", "Search Tab", function(option)
 			selectTabByKey(tabByLabel[option] or "hats")
 		end, {
@@ -1838,49 +1838,4 @@ end)
 
 local function pulse()
 	root.Size = UDim2.fromOffset(770, 484)
-	TweenService:Create(root, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Size = UDim2.fromOffset(790, 500),
-	}):Play()
-end
-
-function reapplyAll()
-	if reapplying then
-		return
-	end
-
-	reapplying = true
-	hiddenState = {}
-	faceState = nil
-
-	task.wait(1)
-	getHumanoid()
-
-	local applied = 0
-	for _, key in ipairs(appliedOrder) do
-		local item = appliedItems[key]
-		if item then
-			local ok = applyStoredItem(item)
-			if ok then
-				applied += 1
-			end
-			task.wait(0.08)
-		end
-	end
-
-	reapplying = false
-	if applied > 0 then
-		setStatus("Reapplied " .. tostring(applied) .. " item(s) after respawn.", false)
-	end
-end
-
-localPlayer.CharacterAdded:Connect(function()
-	task.spawn(reapplyAll)
-end)
-
-styleTabs()
-pulse()
-if AUTO_LOAD_REMOTE_FINITY or rawget(shared, "Finity") or rawget(shared, "ProjectFinity") or rawget(shared, "finity") then
-	task.spawn(tryBuildFinityPanel)
-end
-searchBox.Text = "fedora"
-doSearch()
+	TweenService:Create(root
