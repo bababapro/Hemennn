@@ -1,4 +1,4 @@
--- Kryvex Hub | Escape Maze For Brainrots! (WindUI)
+-- Virex Hub | Escape Maze For Brainrots! (WindUI)
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -7,10 +7,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Escape Maze",
+    Title = "Virex - Escape Maze",
     Icon = "sparkles",
-    Author = "Kryvex",
-    Folder = "KryvexEscapeMaze",
+    Author = "Virex",
+    Folder = "VirexEscapeMaze",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -129,7 +129,7 @@ MazeSec:Button({
         if LocalPlayer.Character then
             LocalPlayer.Character:MoveTo(MazeState.SafePosition)
             WindUI:Notify({
-                Title = "Kryvex Escape Maze",
+                Title = "Virex Escape Maze",
                 Content = "Moved to safe position.",
                 Duration = 3
             })
