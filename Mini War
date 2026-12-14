@@ -1,0 +1,293 @@
+-- Virex Hub | Mini War Auto Farm
+
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+local VirexHub = loadstring(game:HttpGet("https://pastebin.com/raw/Mfi9Nc27"))()
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local remoteEvent = ReplicatedStorage:WaitForChild("ncxyzero_bridgenet2-fork@1.1.5"):WaitForChild("dataRemoteEvent")
+
+local rarityConfig = {
+    Military = {
+        Common = {
+            { item = "BorderTower", shop = "Military" },
+            { item = "Barracks", shop = "Military" }
+        },
+        Uncommon = {
+            { item = "SniperTower", shop = "Military" },
+            { item = "Barracks2", shop = "Military" }
+        },
+        Rare = {
+            { item = "TankBase", shop = "Military" },
+            { item = "HeliPad", shop = "Military" }
+        },
+        Epic = {
+            { item = "MissleHangar", shop = "Military" },
+            { item = "Hangar", shop = "Military" },
+            { item = "SpecialForce", shop = "Military" }
+        },
+        Legendary = {
+            { item = "BigTankBase", shop = "Military" },
+            { item = "BigHangar", shop = "Military" },
+            { item = "MissleLauncher", shop = "Military" },
+            { item = "MilitaryHospital", shop = "Military" }
+        },
+        Mythic = {
+            { item = "GeneralsBase", shop = "Military" },
+            { item = "Air Base", shop = "Military" },
+            { item = "Artillery Depot", shop = "Military" }
+        },
+        Research = {
+            { item = "MechStation", shop = "Military" },
+            { item = "SpiderBase", shop = "Military" }
+        },
+        Secret = {
+            { item = "Rocket Bunker", shop = "Military" }
+        }
+    },
+    Farm = {
+        Common = {
+            { item = "FarmWheat", shop = "Farm" },
+            { item = "FarmCorn", shop = "Farm" },
+            { item = "CaveCoal", shop = "Farm" },
+            { item = "TreeFarm", shop = "Farm" },
+            { item = "Windmill", shop = "Farm" }
+        },
+        Uncommon = {
+            { item = "FarmCarrots", shop = "Farm" },
+            { item = "Library", shop = "Farm" },
+            { item = "OilAmerica", shop = "Farm" },
+            { item = "WoodPlant", shop = "Farm" }
+        },
+        Rare = {
+            { item = "CaveIron", shop = "Farm" },
+            { item = "CementPlant", shop = "Farm" }
+        },
+        Epic = {
+            { item = "CaveGold", shop = "Farm" },
+            { item = "Bank", shop = "Farm" }
+        },
+        Legendary = {
+            { item = "Labs", shop = "Farm" },
+            { item = "CaveDiamond", shop = "Farm" }
+        },
+        Mythic = {
+            { item = "CaveUran", shop = "Farm" },
+            { item = "NuclearReactor", shop = "Farm" },
+            { item = "Data Center", shop = "Farm" }
+        },
+        Research = {
+            { item = "Area51Lab", shop = "Farm" },
+            { item = "AntimatterReactor", shop = "Farm" },
+            { item = "QuantumCoreGenerator", shop = "Farm" }
+        },
+        Secret = {
+            { item = "Blackhole Generator", shop = "Farm" }
+        }
+    },
+    Houses = {
+        Common = {
+            { item = "FarmHouse", shop = "House" },
+            { item = "SmallHouse", shop = "House" },
+            { item = "House", shop = "House" }
+        },
+        Uncommon = {
+            { item = "Villa", shop = "House" },
+            { item = "ApartmentBuilding", shop = "House" }
+        },
+        Rare = {
+            { item = "ModernBlock", shop = "House" }
+        },
+        Epic = {
+            { item = "Skyscraper", shop = "House" }
+        },
+        Legendary = {
+            { item = "HelixTower", shop = "House" }
+        },
+        Mythic = {
+            { item = "TheManor", shop = "House" },
+            { item = "Hotel", shop = "House" }
+        },
+        Research = {},
+        Secret = {
+            { item = "Giant Skyscraper", shop = "House" },
+            { item = "TwinTurboTower", shop = "House" }
+        }
+    }
+}
+
+local rarityOrder = {"Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Research", "Secret"}
+local categories = {"Military", "Farm", "Houses"}
+local categoryIcons = {Military = "🎖", Factory = "🌾", Houses = "🏠"}
+
+local isActive = false
+local selectedRarities = {}
+local loopConnections = {}
+local currentIndices = {}
+local activeCategory = nil
+
+local function sendRequest(category, rarity)
+    local remotes = rarityConfig[category][rarity]
+    if not remotes or #remotes == 0 then return end
+
+    if not currentIndices[category] then currentIndices[category] = {} end
+    if not currentIndices[category][rarity] then currentIndices[category][rarity] = 1 end
+
+    local idx = currentIndices[category][rarity]
+    local data = remotes[idx]
+
+    local args = {{{item = data.item, shop = data.shop}, "#"}}
+
+    pcall(function()
+        remoteEvent:FireServer(unpack(args))
+    end)
+
+    currentIndices[category][rarity] = idx + 1
+    if currentIndices[category][rarity] > #remotes then
+        currentIndices[category][rarity] = 1
+    end
+end
+
+local function startRarityLoop(category, rarity)
+    local key = category .. "_" .. rarity
+    if loopConnections[key] then return end
+
+    if not currentIndices[category] then currentIndices[category] = {} end
+    currentIndices[category][rarity] = 1
+
+    loopConnections[key] = RunService.Heartbeat:Connect(function()
+        task.wait(0.5)
+        if not isActive or not selectedRarities[category] or not selectedRarities[category][rarity] then
+            stopRarityLoop(category, rarity)
+            return
+        end
+        sendRequest(category, rarity)
+    end)
+end
+
+local function stopRarityLoop(category, rarity)
+    local key = category .. "_" .. rarity
+    if loopConnections[key] then
+        loopConnections[key]:Disconnect()
+        loopConnections[key] = nil
+    end
+    if currentIndices[category] then
+        currentIndices[category][rarity] = nil
+    end
+end
+
+local function startAll()
+    if not activeCategory then return end
+    if not selectedRarities[activeCategory] then return end
+    for rarity, _ in pairs(selectedRarities[activeCategory]) do
+        startRarityLoop(activeCategory, rarity)
+    end
+end
+
+local function stopAll()
+    for key, _ in pairs(loopConnections) do
+        if loopConnections[key] then
+            loopConnections[key]:Disconnect()
+            loopConnections[key] = nil
+        end
+    end
+    currentIndices = {}
+end
+
+local Tabs = {}
+local Sections = {}
+local Toggles = {}
+local CountLabels = {}
+
+for _, category in ipairs(categories) do
+    Tabs[category] = VirexHub:Tab(category, categoryIcons[category])
+    Sections[category] = Tabs[category]:Section("Virex Автофарм " .. category)
+
+    Sections[category]:Toggle({
+        Label = "Автофарм",
+        Desc = "Вкл/Выкл всё",
+        Default = false,
+        Callback = function(value)
+            isActive = value
+            activeCategory = category
+            if isActive then
+                if not selectedRarities[category] then selectedRarities[category] = {} end
+                startAll()
+            else
+                stopAll()
+            end
+        end
+    })
+
+    Sections[category]:Divider()
+    CountLabels[category] = Sections[category]:Label("Выбрано редкостей: 0")
+    Sections[category]:Divider()
+
+    Toggles[category] = {}
+    selectedRarities[category] = {}
+
+    for _, rarity in ipairs(rarityOrder) do
+        local count = #rarityConfig[category][rarity]
+        if count > 0 then
+            local tog = Sections[category]:Toggle({
+                Label = rarity .. " (" .. count .. " рем.)",
+                Desc = "Фармить " .. rarity,
+                Default = false,
+                Callback = function(value)
+                    if value then
+                        selectedRarities[category][rarity] = true
+                        if isActive and activeCategory == category then
+                            startRarityLoop(category, rarity)
+                        end
+                    else
+                        selectedRarities[category][rarity] = nil
+                        stopRarityLoop(category, rarity)
+                    end
+
+                    local c = 0
+                    for _ in pairs(selectedRarities[category]) do c = c + 1 end
+                    CountLabels[category]:Set("Выбрано редкостей: " .. c)
+                end
+            })
+            Toggles[category][rarity] = tog
+        end
+    end
+
+    Sections[category]:Divider()
+
+    Sections[category]:Button({
+        Label = "Выбрать все",
+        Color = Color3.fromRGB(0, 200, 100),
+        Callback = function()
+            for rarity, tog in pairs(Toggles[category]) do
+                tog:SetValue(true)
+                selectedRarities[category][rarity] = true
+                if isActive and activeCategory == category then startRarityLoop(category, rarity) end
+            end
+            local c = 0
+            for _ in pairs(selectedRarities[category]) do c = c + 1 end
+            CountLabels[category]:Set("Выбрано редкостей: " .. c)
+        end
+    })
+
+    Sections[category]:Button({
+        Label = "Снять все",
+        Color = Color3.fromRGB(200, 50, 50),
+        Callback = function()
+            for rarity, tog in pairs(Toggles[category]) do
+                tog:SetValue(false)
+                selectedRarities[category][rarity] = nil
+                stopRarityLoop(category, rarity)
+            end
+            CountLabels[category]:Set("Выбрано редкостей: 0")
+        end
+    })
+end
+
+VirexHub.Notify("Virex Фарм", "Military + Farm + Houses загружены!", "success")
