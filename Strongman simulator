@@ -13,7 +13,7 @@ local libraryAtwi = loadstring(game:HttpGet(
   "https://raw.githubusercontent.com/SpdmXDev/luascripts/refs/heads/main/libraryAtwi", true
 ))()
 
-local strongmanSimulatorWindow = libraryAtwi:CreateWindow("Kryvex Hub")
+local strongmanSimulatorWindow = libraryAtwi:CreateWindow("Virex Hub")
 strongmanSimulatorWindow:AddFolder("Last Zone Farm")
 
 strongmanSimulatorWindow:AddToggle({
