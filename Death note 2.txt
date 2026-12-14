@@ -9,8 +9,8 @@ local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarx
 local Window = WindUI:CreateWindow({
     Title = "Kryvex - Death Note",
     Icon = "skull",
-    Author = "Kryvex",
-    Folder = "KryvexDeathNote",
+    Author = "WozzyLaco",
+    Folder = "VirexDeathNote",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -37,10 +37,10 @@ end
 
 local function giveDeathNoteTool()
     local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
-    if not backpack or backpack:FindFirstChild("Kryvex Death Note") then return end
+    if not backpack or backpack:FindFirstChild("Virex Death Note") then return end
 
     local tool = Instance.new("Tool")
-    tool.Name = "Kryvex Death Note"
+    tool.Name = "Virex Death Note"
     tool.RequiresHandle = true
 
     local handle = Instance.new("Part")
