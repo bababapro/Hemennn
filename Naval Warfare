@@ -1,0 +1,232 @@
+-- Virex Hub | Naval Warfare 1 (Cleaned & Rebranded)
+
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer = Players.LocalPlayer
+local productInfo = MarketplaceService:GetProductInfo(game.PlaceId)
+
+local Window = Fluent:CreateWindow({
+    Title = "Virex | " .. tostring(productInfo.Name),
+    SubTitle = "By Virex",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = false,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.B
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Main", Icon = "rbxassetid://10723407389" }),
+    Teleports = Window:AddTab({ Title = "Teleports", Icon = "rbxassetid://10734898355" })
+}
+
+Window:SelectTab(1)
+
+local function findPlayer(query)
+    if not query or query == "" then return nil end
+    local trimmed = query:match("^%s*(.-)%s*$"):lower()
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer then
+            if plr.Name:lower():sub(1, #trimmed) == trimmed or plr.DisplayName:lower():sub(1, #trimmed) == trimmed then
+                return plr
+            end
+        end
+    end
+    return nil
+end
+
+local function findIsland(code)
+    for _, obj in ipairs(workspace:GetChildren()) do
+        if obj.Name == "Island" and obj:FindFirstChild("IslandCode") and tostring(obj.IslandCode.Value) == tostring(code) then
+            return obj
+        end
+    end
+    return nil
+end
+
+local godModeEnabled = false
+Tabs.Main:AddToggle("GodMode", { Title = "God Mode", Default = false }):OnChanged(function(val)
+    godModeEnabled = val
+    task.spawn(function()
+        while godModeEnabled do
+            task.wait(0.25)
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                if hrp and not char:FindFirstChild("ForceField") then
+                    local oldCF = hrp.CFrame
+                    ReplicatedStorage:WaitForChild("Event"):FireServer("Teleport", { "Harbour", "" })
+                    task.wait(0.2)
+                    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                        LocalPlayer.Character.HumanoidRootPart.CFrame = oldCF
+                    end
+                end
+            end)
+        end
+    end)
+end)
+
+local killAuraEnabled = false
+Tabs.Main:AddToggle("KillAura", { Title = "Kill Aura", Default = false }):OnChanged(function(val)
+    killAuraEnabled = val
+    if val then
+        Fluent:Notify({
+            Title = "Virex Warning",
+            Content = "Only kills enemies; equip M1 Garand.",
+            Duration = 3
+        })
+    end
+    task.spawn(function()
+        while killAuraEnabled do
+            task.wait(0.15)
+            pcall(function()
+                local myChar = LocalPlayer.Character
+                local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
+                local ev = ReplicatedStorage:FindFirstChild("Event")
+                if myHRP and ev then
+                    for _, desc in ipairs(workspace:GetDescendants()) do
+                        if desc:IsA("Humanoid") and desc.Health > 0 and desc.Parent and desc.Parent ~= myChar then
+                            local targetHRP = desc.Parent:FindFirstChild("HumanoidRootPart")
+                            local targetPlr = Players:GetPlayerFromCharacter(desc.Parent)
+                            if targetHRP and (not targetPlr or targetPlr.Team ~= LocalPlayer.Team) then
+                                if (myHRP.Position - targetHRP.Position).Magnitude <= 200 then
+                                    ev:FireServer("shootRifle", "", { targetHRP })
+                                    ev:FireServer("shootRifle", "hit", { desc })
+                                end
+                            end
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+end)
+
+local spamRPGEnabled = false
+Tabs.Main:AddToggle("SpamRPG", { Title = "Spam RPG", Default = false }):OnChanged(function(val)
+    spamRPGEnabled = val
+    task.spawn(function()
+        while spamRPGEnabled do
+            task.wait(0.15)
+            pcall(function()
+                local ev = ReplicatedStorage:FindFirstChild("Event")
+                local mouse = LocalPlayer:GetMouse()
+                if ev and mouse then
+                    ev:FireServer("fireRPG", { mouse.Hit.p })
+                end
+            end)
+        end
+    end)
+end)
+
+local rapidFireEnabled = false
+local rapidDelay = 0.1
+Tabs.Main:AddToggle("RapidFire", { Title = "Rapid Fire", Default = false }):OnChanged(function(val)
+    rapidFireEnabled = val
+    task.spawn(function()
+        while rapidFireEnabled do
+            task.wait(rapidDelay)
+            pcall(function()
+                local tool = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("M1 Garand")
+                if tool and tool:IsA("Tool") then
+                    tool:Activate()
+                end
+            end)
+        end
+    end)
+end)
+
+Tabs.Main:AddSlider("RapidFireSpeed", {
+    Title = "Rapid-Fire Delay",
+    Default = 0.1,
+    Min = 0,
+    Max = 2,
+    Rounding = 2,
+    Callback = function(v)
+        rapidDelay = tonumber(v) or 0.1
+    end
+})
+
+local miscSec = Tabs.Main:AddSection("Utilities")
+miscSec:AddButton({
+    Title = "Anti Harbour Kill",
+    Callback = function()
+        for _, dockName in ipairs({ "USDock", "JapanDock" }) do
+            local dock = workspace:FindFirstChild(dockName)
+            if dock then
+                for _, part in ipairs(dock:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanTouch = false
+                    end
+                end
+            end
+        end
+    end
+})
+
+miscSec:AddButton({
+    Title = "Infinite Yield",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end
+})
+
+local plrSec = Tabs.Teleports:AddSection("Players")
+plrSec:AddInput("GotoPlayer", {
+    Title = "Goto Player",
+    Placeholder = "Player Name",
+    Finished = true,
+    Callback = function(txt)
+        local target = findPlayer(txt)
+        local myHRP = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        local tHRP = target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+        if myHRP and tHRP then
+            myHRP.CFrame = tHRP.CFrame + Vector3.new(0, 3, 0)
+        end
+    end
+})
+
+local dockSec = Tabs.Teleports:AddSection("Harbours")
+dockSec:AddButton({
+    Title = "Japan Dock",
+    Callback = function()
+        local dock = workspace:FindFirstChild("JapanDock")
+        local body = dock and dock:FindFirstChild("MainBody")
+        local myHRP = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if body and myHRP then
+            body.CanTouch = false
+            myHRP.CFrame = CFrame.new(body.Position + Vector3.new(0, 10, 0))
+        end
+    end
+})
+
+dockSec:AddButton({
+    Title = "USA Dock",
+    Callback = function()
+        local dock = workspace:FindFirstChild("USDock")
+        local body = dock and dock:FindFirstChild("MainBody")
+        local myHRP = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if body and myHRP then
+            body.CanTouch = false
+            myHRP.CFrame = CFrame.new(body.Position + Vector3.new(0, 10, 0))
+        end
+    end
+})
+
+local islSec = Tabs.Teleports:AddSection("Islands")
+for _, code in ipairs({ "A", "B", "C" }) do
+    islSec:AddButton({
+        Title = "Island " .. code,
+        Callback = function()
+            local isl = findIsland(code)
+            local pad = isl and isl:FindFirstChild("FlagPad", true)
+            local myHRP = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if pad and myHRP then
+                myHRP.CFrame = CFrame.new(pad.Position + Vector3.new(0, 5, 0))
+            end
+        end
+    })
+end
