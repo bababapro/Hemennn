@@ -1,4 +1,4 @@
--- Kryvex Hub | RIVALS (WindUI)
+-- Virex Hub | RIVALS (WindUI)
 
 local VirtualInputManager = game:GetService("VirtualInputManager")
 local RunService = game:GetService("RunService")
@@ -11,10 +11,10 @@ local Camera = Workspace.CurrentCamera
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - RIVALS",
+    Title = "Virex - RIVALS",
     Icon = "crosshair",
-    Author = "Kryvex",
-    Folder = "KryvexRivals",
+    Author = "Virex",
+    Folder = "VirexRivals",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -163,7 +163,7 @@ RunService.RenderStepped:Connect(function()
     for _, plr in ipairs(Players:GetPlayers()) do
         if plr == LocalPlayer or not plr.Character then continue end
         local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-        local existing = plr.Character:FindFirstChild("KryvexESP")
+        local existing = plr.Character:FindFirstChild("VirexESP")
 
         local shouldShow = RivalsConfig.ESPEnabled
             and not isTeammate(plr)
@@ -172,7 +172,7 @@ RunService.RenderStepped:Connect(function()
         if shouldShow then
             if not existing then
                 local hl = Instance.new("Highlight")
-                hl.Name = "KryvexESP"
+                hl.Name = "VirexESP"
                 hl.Adornee = plr.Character
                 hl.Parent = plr.Character
                 existing = hl
