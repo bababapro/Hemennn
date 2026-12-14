@@ -1,4 +1,4 @@
--- Kryvex Hub | Street Life Remastered (WindUI)
+-- Virex Hub | Street Life Remastered (WindUI)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -8,10 +8,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Street Life",
+    Title = "Virex - Street Life",
     Icon = "map-pin",
-    Author = "Kryvex",
-    Folder = "KryvexStreetLife",
+    Author = "Virex",
+    Folder = "VirexStreetLife",
     Theme = "Midnight",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -82,7 +82,7 @@ StreetSec:Button({
         if hrp and spawn then
             hrp.CFrame = spawn.CFrame + Vector3.new(0, 4, 0)
             WindUI:Notify({
-                Title = "Kryvex Street Life",
+                Title = "Virex Street Life",
                 Content = "Teleported to spawn.",
                 Duration = 3
             })
