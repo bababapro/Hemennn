@@ -1,4 +1,4 @@
--- Kryvex Hub | Illegal Soccer (WindUI)
+-- Virex Hub | Illegal Soccer (WindUI)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,17 +11,17 @@ local env = getgenv()
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Illegal Soccer",
+    Title = "Virex - Illegal Soccer",
     Icon = "goal",
-    Author = "Kryvex",
-    Folder = "KryvexIllegalSoccer",
+    Author = "Virex",
+    Folder = "VirexIllegalSoccer",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
     Resizable = true
 })
 
-local KryvexState = {
+local VirexState = {
     AutoChaseBall = false,
     AutoSprint = false,
     WalkSpeed = 24,
@@ -56,11 +56,11 @@ end
 local function tryHookStamina()
     pcall(function()
         local sprintMod = require(ReplicatedStorage.Modules.Actions.Sprint)
-        if sprintMod and typeof(sprintMod.GetDrainAmount) == "function" and not env.KryvexStaminaHooked then
-            env.KryvexStaminaHooked = true
+        if sprintMod and typeof(sprintMod.GetDrainAmount) == "function" and not env.VirexStaminaHooked then
+            env.VirexStaminaHooked = true
             local oldDrain = sprintMod.GetDrainAmount
             sprintMod.GetDrainAmount = function(...)
-                if KryvexState.AutoSprint then return 0 end
+                if VirexState.AutoSprint then return 0 end
                 return oldDrain(...)
             end
         end
@@ -73,17 +73,17 @@ RunService.Heartbeat:Connect(function()
     local _, hum, hrp = getCharacterParts()
     if not hum or not hrp then return end
 
-    if KryvexState.AutoSprint then
-        hum.WalkSpeed = KryvexState.WalkSpeed
+    if VirexState.AutoSprint then
+        hum.WalkSpeed = VirexState.WalkSpeed
         hum.UseJumpPower = true
-        hum.JumpPower = KryvexState.JumpPower
+        hum.JumpPower = VirexState.JumpPower
     end
 
-    if KryvexState.AutoChaseBall then
+    if VirexState.AutoChaseBall then
         local ball = findSoccerBall()
         if ball then
             local dist = (ball.Position - hrp.Position).Magnitude
-            if dist <= KryvexState.ChaseRadius and dist > 3 then
+            if dist <= VirexState.ChaseRadius and dist > 3 then
                 hum:MoveTo(ball.Position)
             end
         end
@@ -100,7 +100,7 @@ MatchSec:Toggle({
     Desc = "Automatically moves toward the active ball within range.",
     Value = false,
     Callback = function(state)
-        KryvexState.AutoChaseBall = state
+        VirexState.AutoChaseBall = state
     end
 })
 
@@ -109,7 +109,7 @@ MatchSec:Slider({
     Value = { Min = 20, Max = 300, Default = 150 },
     Step = 5,
     Callback = function(val)
-        KryvexState.ChaseRadius = val
+        VirexState.ChaseRadius = val
     end
 })
 
@@ -120,7 +120,7 @@ MoveSec:Toggle({
     Desc = "Prevents sprint stamina drain and applies movement boost.",
     Value = false,
     Callback = function(state)
-        KryvexState.AutoSprint = state
+        VirexState.AutoSprint = state
         local _, hum = getCharacterParts()
         if hum and not state then
             hum.WalkSpeed = 16
@@ -134,7 +134,7 @@ MoveSec:Slider({
     Value = { Min = 16, Max = 80, Default = 24 },
     Step = 1,
     Callback = function(val)
-        KryvexState.WalkSpeed = val
+        VirexState.WalkSpeed = val
     end
 })
 
@@ -143,21 +143,21 @@ MoveSec:Slider({
     Value = { Min = 50, Max = 140, Default = 55 },
     Step = 5,
     Callback = function(val)
-        KryvexState.JumpPower = val
+        VirexState.JumpPower = val
     end
 })
 
 MoveSec:Button({
     Title = "Reset Movement",
     Callback = function()
-        KryvexState.AutoSprint = false
+        VirexState.AutoSprint = false
         local _, hum = getCharacterParts()
         if hum then
             hum.WalkSpeed = 16
             hum.JumpPower = 50
         end
         WindUI:Notify({
-            Title = "Kryvex",
+            Title = "Virex",
             Content = "Movement settings restored to default.",
             Duration = 3
         })
