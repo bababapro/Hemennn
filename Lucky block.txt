@@ -1,6 +1,6 @@
 --[[ Kryvex Script ]]
 -- Orijinal: Rainbow Block Spammer (rscripts.net doğrulanmamış)
--- Kryvex tarafından yeniden düzenlendi.
+-- Virex tarafından yeniden düzenlendi.
 
 local Players = game:GetService("Players")
 local UIS     = game:GetService("UserInputService")
@@ -16,7 +16,7 @@ if old then old:Destroy() end
 -- Remote bul (yoksa bekleme riski yerine güvenli kontrol)
 local remote = RS:FindFirstChild("SpawnRainbowBlock")
 if not remote then
-    warn("[Kryvex] SpawnRainbowBlock remote bulunamadı.")
+    warn("[Virex] SpawnRainbowBlock remote bulunamadı.")
     return
 end
 
