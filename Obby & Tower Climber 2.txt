@@ -1,4 +1,4 @@
--- Kryvex Hub | Obby & Tower Climber (WindUI)
+-- Virex Hub | Obby & Tower Climber (WindUI)
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -9,10 +9,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Obby Climber",
+    Title = "Virex - Obby Climber",
     Icon = "trending-up",
-    Author = "Kryvex",
-    Folder = "KryvexObbyClimber",
+    Author = "Virex",
+    Folder = "VirexObbyClimber",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -80,13 +80,13 @@ StageSec:Button({
             local topPart = stages[#stages]
             hrp.CFrame = topPart.CFrame + Vector3.new(0, 4, 0)
             WindUI:Notify({
-                Title = "Kryvex Obby",
+                Title = "Virex Obby",
                 Content = "Teleported to: " .. topPart.Name,
                 Duration = 3
             })
         else
             WindUI:Notify({
-                Title = "Kryvex Obby",
+                Title = "Virex Obby",
                 Content = "No stage or finish part detected.",
                 Duration = 3
             })
@@ -104,7 +104,7 @@ StageSec:Button({
                 if part.Position.Y > hrp.Position.Y + 2 then
                     hrp.CFrame = part.CFrame + Vector3.new(0, 4, 0)
                     WindUI:Notify({
-                        Title = "Kryvex Obby",
+                        Title = "Virex Obby",
                         Content = "Moved to: " .. part.Name,
                         Duration = 3
                     })
@@ -113,7 +113,7 @@ StageSec:Button({
             end
         end
         WindUI:Notify({
-            Title = "Kryvex Obby",
+            Title = "Virex Obby",
             Content = "No higher stage ahead.",
             Duration = 3
         })
