@@ -1,4 +1,4 @@
--- Kryvex Hub | Steal a Sanrio (WindUI)
+-- Virex Hub | Steal a Sanrio (WindUI)
 
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
@@ -12,10 +12,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Steal a Sanrio",
+    Title = "Virex - Steal a Sanrio",
     Icon = "crown",
-    Author = "Kryvex",
-    Folder = "KryvexStealSanrio",
+    Author = "Virex",
+    Folder = "VirexStealSanrio",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -51,7 +51,7 @@ local function executeFinishSteal()
 
     local playerGui = LocalPlayer:WaitForChild("PlayerGui")
     local overlay = Instance.new("ScreenGui")
-    overlay.Name = "KryvexFinishOverlay"
+    overlay.Name = "VirexFinishOverlay"
     overlay.IgnoreGuiInset = true
     overlay.ResetOnSpawn = false
     overlay.Parent = playerGui
@@ -92,7 +92,7 @@ end
 
 -- Mini floating Finish Steal GUI
 local finishGui = Instance.new("ScreenGui")
-finishGui.Name = "KryvexFinishStealGui"
+finishGui.Name = "VirexFinishStealGui"
 finishGui.Enabled = false
 finishGui.ResetOnSpawn = false
 finishGui.Parent = CoreGui
