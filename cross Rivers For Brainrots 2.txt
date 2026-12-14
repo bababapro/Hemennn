@@ -1,4 +1,4 @@
--- Kryvex Hub | Cross Rivers for Brainrots! (WindUI)
+-- Virex Hub | Cross Rivers for Brainrots! (WindUI)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,10 +8,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Cross Rivers",
+    Title = "Virex - Cross Rivers",
     Icon = "waves",
-    Author = "Kryvex",
-    Folder = "KryvexCrossRivers",
+    Author = "Virex",
+    Folder = "VirexCrossRivers",
     Theme = "Emerald",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -197,13 +197,13 @@ MoveSec:Button({
         if plot and plot.PrimaryPart and LocalPlayer.Character then
             LocalPlayer.Character:MoveTo(plot.PrimaryPart.Position)
             WindUI:Notify({
-                Title = "Kryvex",
+                Title = "Virex",
                 Content = "Teleported to your plot.",
                 Duration = 3
             })
         else
             WindUI:Notify({
-                Title = "Kryvex",
+                Title = "Virex",
                 Content = "Plot not found yet.",
                 Duration = 3
             })
