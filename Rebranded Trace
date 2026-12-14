@@ -1,0 +1,327 @@
+-- Virex Hub | Rebranded Trace Script
+
+getgenv().virex_trace_loaded = true
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+local LocalPlayer = Players.LocalPlayer
+
+getgenv().SilentAimConfig = {
+    Enabled = false,
+    FOV = 150,
+    FOVColor = Color3.fromRGB(220, 38, 38),
+    FOVThickness = 1,
+    Prediction = true,
+    PredictionFactor = 1,
+    ShowFOV = true,
+    TargetPart = "HumanoidRootPart",
+    TargetTypes = { Killers = true, Players = false },
+    WallCheck = false,
+    Wallbang = true
+}
+
+getgenv().ESPConfig = {
+    Name = true,
+    Box = true,
+    Distance = true,
+    Enabled = true,
+    HealthBar = true,
+    KillerColor = Color3.fromRGB(255, 50, 50),
+    PlayerColor = Color3.fromRGB(50, 255, 255),
+    Skeleton = true,
+    Tracer = true,
+    TracerOrigin = "Bottom"
+}
+
+getgenv().OPConfig = {
+    Autofire = true,
+    HitboxExpander = { Enabled = false, Size = 10, TargetPart = "HumanoidRootPart", Transparency = 0.85 },
+    InfiniteAmmo = true,
+    InstantHit = true,
+    NoCooldown = true,
+    NoRecoil = true
+}
+
+local VirexNotifGui = Instance.new("ScreenGui")
+VirexNotifGui.Name = "VirexNotificationGui"
+VirexNotifGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+VirexNotifGui.Parent = CoreGui
+
+local Container = Instance.new("Frame")
+Container.Name = "Container"
+Container.Size = UDim2.new(0, 300, 1, -40)
+Container.Position = UDim2.new(1, -320, 0, 20)
+Container.BackgroundTransparency = 1
+Container.Parent = VirexNotifGui
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+UIListLayout.Padding = UDim.new(0, 10)
+UIListLayout.Parent = Container
+
+local VirexSuiteGUI = Instance.new("ScreenGui")
+VirexSuiteGUI.Name = "VirexSuiteGUI"
+VirexSuiteGUI.Parent = CoreGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 620, 0, 420)
+MainFrame.Position = UDim2.new(0.5, -310, 0.5, -210)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 22)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = VirexSuiteGUI
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+
+local mainStroke = Instance.new("UIStroke", MainFrame)
+mainStroke.Color = Color3.fromRGB(220, 38, 38)
+mainStroke.Thickness = 1.5
+
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+TopBar.BackgroundTransparency = 1
+TopBar.Parent = MainFrame
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, -30, 1, 0)
+TitleLabel.Position = UDim2.new(0, 15, 0, 0)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.Text = "Virex Hub | Keyless Suite"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextSize = 15
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.Parent = TopBar
+
+local Sidebar = Instance.new("ScrollingFrame")
+Sidebar.Name = "Sidebar"
+Sidebar.Size = UDim2.new(0, 150, 1, -40)
+Sidebar.Position = UDim2.new(0, 0, 0, 40)
+Sidebar.BackgroundTransparency = 1
+Sidebar.BorderSizePixel = 0
+Sidebar.CanvasSize = UDim2.new(0, 0, 0, 0)
+Sidebar.ScrollBarThickness = 0
+Sidebar.Parent = MainFrame
+
+local sideLayout = Instance.new("UIListLayout", Sidebar)
+sideLayout.SortOrder = Enum.SortOrder.LayoutOrder
+sideLayout.Padding = UDim.new(0, 4)
+
+local sidePad = Instance.new("UIPadding", Sidebar)
+sidePad.PaddingTop = UDim.new(0, 10)
+sidePad.PaddingLeft = UDim.new(0, 10)
+sidePad.PaddingRight = UDim.new(0, 10)
+
+local ContainerHolder = Instance.new("Frame")
+ContainerHolder.Name = "ContainerHolder"
+ContainerHolder.Size = UDim2.new(1, -160, 1, -50)
+ContainerHolder.Position = UDim2.new(0, 155, 0, 45)
+ContainerHolder.BackgroundTransparency = 1
+ContainerHolder.Parent = MainFrame
+
+local tabNames = { "Combat", "Mods", "ESP", "Helpers", "More" }
+local pages = {}
+local tabButtons = {}
+
+for idx, name in ipairs(tabNames) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, 0, 0, 34)
+    btn.BackgroundColor3 = Color3.fromRGB(22, 22, 32)
+    btn.BackgroundTransparency = idx == 1 and 0 or 1
+    btn.BorderSizePixel = 0
+    btn.Font = Enum.Font.GothamMedium
+    btn.Text = name
+    btn.TextColor3 = idx == 1 and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(150, 150, 170)
+    btn.TextSize = 13
+    btn.Parent = Sidebar
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    tabButtons[name] = btn
+
+    local page = Instance.new("ScrollingFrame")
+    page.Name = name .. "Content"
+    page.Size = UDim2.new(1, 0, 1, 0)
+    page.BackgroundTransparency = 1
+    page.BorderSizePixel = 0
+    page.CanvasSize = UDim2.new(0, 0, 0, 400)
+    page.ScrollBarThickness = 3
+    page.ScrollBarImageColor3 = Color3.fromRGB(220, 38, 38)
+    page.Visible = idx == 1
+    page.Parent = ContainerHolder
+    Instance.new("UIListLayout", page).Padding = UDim.new(0, 10)
+    pages[name] = page
+
+    btn.MouseButton1Click:Connect(function()
+        for tName, pFrame in pairs(pages) do
+            local active = (tName == name)
+            pFrame.Visible = active
+            TweenService:Create(tabButtons[tName], TweenInfo.new(0.2), {
+                BackgroundTransparency = active and 0 or 1,
+                TextColor3 = active and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(150, 150, 170)
+            }):Play()
+        end
+    end)
+end
+
+local function notifyVirex(title, desc, duration)
+    local card = Instance.new("Frame")
+    card.Size = UDim2.new(1, 0, 0, 70)
+    card.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+    card.BorderSizePixel = 0
+    card.BackgroundTransparency = 0.1
+    card.Parent = Container
+    Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+    local st = Instance.new("UIStroke", card)
+    st.Color = Color3.fromRGB(220, 38, 38)
+    st.Transparency = 0.5
+
+    local tLbl = Instance.new("TextLabel", card)
+    tLbl.Size = UDim2.new(1, -20, 0, 24)
+    tLbl.Position = UDim2.new(0, 12, 0, 8)
+    tLbl.BackgroundTransparency = 1
+    tLbl.Font = Enum.Font.GothamBold
+    tLbl.Text = title
+    tLbl.TextColor3 = Color3.new(1, 1, 1)
+    tLbl.TextSize = 14
+    tLbl.TextXAlignment = Enum.TextXAlignment.Left
+
+    local dLbl = Instance.new("TextLabel", card)
+    dLbl.Size = UDim2.new(1, -20, 0, 30)
+    dLbl.Position = UDim2.new(0, 12, 0, 32)
+    dLbl.BackgroundTransparency = 1
+    dLbl.Font = Enum.Font.Gotham
+    dLbl.Text = desc
+    dLbl.TextColor3 = Color3.fromRGB(170, 170, 190)
+    dLbl.TextSize = 12
+    dLbl.TextWrapped = true
+    dLbl.TextXAlignment = Enum.TextXAlignment.Left
+
+    task.delay(duration or 3, function()
+        if card and card.Parent then card:Destroy() end
+    end)
+end
+
+local function makeSection(parent, title)
+    local sec = Instance.new("Frame", parent)
+    sec.Size = UDim2.new(1, -10, 0, 160)
+    sec.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+    sec.BorderSizePixel = 0
+    Instance.new("UICorner", sec).CornerRadius = UDim.new(0, 6)
+    local lay = Instance.new("UIListLayout", sec)
+    lay.Padding = UDim.new(0, 6)
+    local pad = Instance.new("UIPadding", sec)
+    pad.PaddingTop = UDim.new(0, 10)
+    pad.PaddingLeft = UDim.new(0, 10)
+    pad.PaddingRight = UDim.new(0, 10)
+    pad.PaddingBottom = UDim.new(0, 10)
+
+    local lbl = Instance.new("TextLabel", sec)
+    lbl.Size = UDim2.new(1, 0, 0, 22)
+    lbl.BackgroundTransparency = 1
+    lbl.Font = Enum.Font.GothamBold
+    lbl.Text = title
+    lbl.TextColor3 = Color3.new(1, 1, 1)
+    lbl.TextSize = 13
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    return sec
+end
+
+local function makeToggle(parent, text, initial, cb)
+    local state = initial or false
+    local btn = Instance.new("TextButton", parent)
+    btn.Size = UDim2.new(1, 0, 0, 28)
+    btn.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+    btn.Font = Enum.Font.Gotham
+    btn.Text = text .. ": " .. (state and "ON" or "OFF")
+    btn.TextColor3 = state and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(200, 200, 220)
+    btn.TextSize = 12
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 4)
+    btn.MouseButton1Click:Connect(function()
+        state = not state
+        btn.Text = text .. ": " .. (state and "ON" or "OFF")
+        btn.TextColor3 = state and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(200, 200, 220)
+        if cb then cb(state) end
+    end)
+end
+
+local combatSec = makeSection(pages.Combat, "Silent Aim")
+makeToggle(combatSec, "Enabled", SilentAimConfig.Enabled, function(v) SilentAimConfig.Enabled = v end)
+makeToggle(combatSec, "Wall Check", SilentAimConfig.WallCheck, function(v) SilentAimConfig.WallCheck = v end)
+makeToggle(combatSec, "Wallbang", SilentAimConfig.Wallbang, function(v) SilentAimConfig.Wallbang = v end)
+makeToggle(combatSec, "Prediction", SilentAimConfig.Prediction, function(v) SilentAimConfig.Prediction = v end)
+
+local modsSec = makeSection(pages.Mods, "Weapon & Hitbox")
+makeToggle(modsSec, "Hitbox Expander", OPConfig.HitboxExpander.Enabled, function(v) OPConfig.HitboxExpander.Enabled = v end)
+makeToggle(modsSec, "Infinite Ammo", OPConfig.InfiniteAmmo, function(v) OPConfig.InfiniteAmmo = v end)
+makeToggle(modsSec, "No Recoil", OPConfig.NoRecoil, function(v) OPConfig.NoRecoil = v end)
+
+local espSec = makeSection(pages.ESP, "ESP Settings")
+makeToggle(espSec, "ESP Masterswitch", ESPConfig.Enabled, function(v) ESPConfig.Enabled = v end)
+makeToggle(espSec, "Boxes", ESPConfig.Box, function(v) ESPConfig.Box = v end)
+makeToggle(espSec, "Tracers", ESPConfig.Tracer, function(v) ESPConfig.Tracer = v end)
+makeToggle(espSec, "Health Bar", ESPConfig.HealthBar, function(v) ESPConfig.HealthBar = v end)
+
+local helpSec = makeSection(pages.Helpers, "Helpers")
+local gunBtn = Instance.new("TextButton", helpSec)
+gunBtn.Size = UDim2.new(1, 0, 0, 30)
+gunBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+gunBtn.Font = Enum.Font.GothamMedium
+gunBtn.Text = "Get All Guns"
+gunBtn.TextColor3 = Color3.new(1, 1, 1)
+gunBtn.TextSize = 12
+Instance.new("UICorner", gunBtn).CornerRadius = UDim.new(0, 6)
+gunBtn.MouseButton1Click:Connect(function()
+    local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    local weapons = workspace:FindFirstChild("Weapons")
+    if hrp and weapons and typeof(firetouchinterest) == "function" then
+        for _, w in ipairs(weapons:GetChildren()) do
+            local hb = w:FindFirstChild("Hitbox")
+            if hb then
+                firetouchinterest(hrp, hb, 0)
+                task.wait(0.02)
+                firetouchinterest(hrp, hb, 1)
+            end
+        end
+    end
+    notifyVirex("Virex Hub", "Gun touch pass completed.", 3)
+end)
+
+local moreSec = makeSection(pages.More, "Virex Info")
+local dcBtn = Instance.new("TextButton", moreSec)
+dcBtn.Size = UDim2.new(1, 0, 0, 30)
+dcBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+dcBtn.Font = Enum.Font.GothamMedium
+dcBtn.Text = "Copy Discord Invite Link"
+dcBtn.TextColor3 = Color3.new(1, 1, 1)
+dcBtn.TextSize = 12
+Instance.new("UICorner", dcBtn).CornerRadius = UDim.new(0, 6)
+dcBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://discord.gg/virex")
+    end
+    notifyVirex("Virex Hub", "Discord invite link copied.", 3)
+end)
+
+local unloadBtn = Instance.new("TextButton", moreSec)
+unloadBtn.Size = UDim2.new(1, 0, 0, 30)
+unloadBtn.BackgroundColor3 = Color3.fromRGB(120, 25, 25)
+unloadBtn.Font = Enum.Font.GothamMedium
+unloadBtn.Text = "Unload Script"
+unloadBtn.TextColor3 = Color3.new(1, 1, 1)
+unloadBtn.TextSize = 12
+Instance.new("UICorner", unloadBtn).CornerRadius = UDim.new(0, 6)
+unloadBtn.MouseButton1Click:Connect(function()
+    VirexSuiteGUI:Destroy()
+    VirexNotifGui:Destroy()
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if not processed and input.KeyCode == Enum.KeyCode.RightShift then
+        MainFrame.Visible = not MainFrame.Visible
+    end
+end)
+
+notifyVirex("Virex Hub", "Script loaded. RightShift to toggle UI.", 4)
