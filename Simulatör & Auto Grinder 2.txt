@@ -1,4 +1,4 @@
--- Kryvex Hub | Simulator & Auto Grinder (WindUI)
+-- Virex Hub | Simulator & Auto Grinder (WindUI)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,10 +8,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Simulator",
+    Title = "Virex - Simulator",
     Icon = "sparkles",
-    Author = "Kryvex",
-    Folder = "KryvexSimulator",
+    Author = "Virex",
+    Folder = "VirexSimulator",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
