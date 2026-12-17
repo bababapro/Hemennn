@@ -1704,7 +1704,122 @@ Boss.AutoFarmSwitch = Boss:AddSwitch("Auto Farm Boss", function(state)
     end)
 end)
 
+Boss:AddLabel("----------------------------")
+Boss:AddLabel("🎄 Christmas Boss Farming")
 
+local christmasBosses = {
+    "Cookie Crusher",
+    "Frostfang Yeti",
+    "Peppermint Commander",
+    "Krampus Warlord",
+    "North Star Titan"
+}
+
+local selectedChristmasBoss = nil
+local christmasBossActive = false
+local autoCollectChest = false
+
+local christmasDropdown = Boss:AddDropdown("🎄 Select Christmas Boss", function(choice)
+    selectedChristmasBoss = choice
+end)
+
+for _, name in ipairs(christmasBosses) do
+    christmasDropdown:Add(name)
+end
+
+Boss:AddButton("🗑 Clear List", function()
+    selectedChristmasBoss = nil
+end)
+
+Boss:AddSwitch("⚔️ Auto Kill Christmas Boss", function(state)
+    christmasBossActive = state
+    if state and selectedChristmasBoss then
+        task.spawn(function()
+            while christmasBossActive do
+                local character = LocalPlayer.Character
+                local root = character and character:FindFirstChild("HumanoidRootPart")
+                local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+                if root and humanoid and humanoid.Health > 0 then
+                    local foundBoss = nil
+                    local bossRoot = nil
+
+                    -- Sadece seçilen boss’u ara
+                    for _, model in ipairs(workspace:GetDescendants()) do
+                        if model:IsA("Model") and (model.Name == selectedChristmasBoss or model.Name:find(selectedChristmasBoss)) then
+                            foundBoss = model
+                            bossRoot = model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+                            break
+                        end
+                    end
+
+                    if foundBoss and bossRoot then
+                        -- Boss’un içine sabitle
+                        root.CFrame = CFrame.new(bossRoot.Position + Vector3.new(0, 1.5, 0))
+
+                        -- Durmadan yumruk at
+                        local punch = LocalPlayer.Backpack:FindFirstChild("Punch") or character:FindFirstChild("Punch")
+                        if punch then
+                            safeParent(punch, character)
+                            if punch:FindFirstChild("attackTime") then
+                                punch.attackTime.Value = 0
+                            end
+                            pcall(function() punch:Activate() end)
+                        end
+
+                        pcall(function()
+                            LocalPlayer.muscleEvent:FireServer("punch", "leftHand")
+                            LocalPlayer.muscleEvent:FireServer("punch", "rightHand")
+                        end)
+
+                        -- Can göster
+                        local stats = foundBoss:FindFirstChild("stats")
+                        local health = stats and stats:FindFirstChild("Health")
+                        local maxHealth = stats and stats:FindFirstChild("MaxHealth")
+                        if health and maxHealth then
+                            BossLabel.Text = "Boss Health: " .. formatNumber(health.Value) .. " / " .. formatNumber(maxHealth.Value)
+                            local percent = math.floor((health.Value / maxHealth.Value) * 100)
+                            HealthLabel.Text = "Boss Health %: " .. percent .. "%"
+                        end
+
+                        StatusLabel.Text = "Status: Fighting " .. selectedChristmasBoss
+                    else
+                        StatusLabel.Text = "Status: Waiting for " .. selectedChristmasBoss
+                    end
+
+                    -- Sandık toplama
+                    if autoCollectChest then
+                        for _, obj in ipairs(workspace:GetDescendants()) do
+                            if obj:IsA("Model") and (obj.Name:lower():find("chest") or obj.Name:lower():find("reward") or obj.Name:lower():find("crate") or obj.Name:lower():find("present")) then
+                                local chestPart = obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+                                if chestPart then
+                                    root.CFrame = CFrame.new(chestPart.Position + Vector3.new(0, 2, 0))
+                                    task.wait(0.3)
+                                    pcall(function()
+                                        firetouchinterest(root, chestPart, 1)
+                                        firetouchinterest(root, chestPart, 0)
+                                    end)
+                                    pcall(function()
+                                        local prompt = obj:FindFirstChildWhichIsA("ProximityPrompt")
+                                        if prompt then fireproximityprompt(prompt) end
+                                    end)
+                                end
+                            end
+                        end
+                    end
+                end
+
+                task.wait(0.03)
+            end
+        end)
+    else
+        StatusLabel.Text = "Status: Disabled"
+    end
+end)
+
+Boss:AddSwitch("🎁 Auto Collect Christmas Chest", function(state)
+    autoCollectChest = state
+end)
 
 
 local FastFarming = window:AddTab("Fast Farm")
