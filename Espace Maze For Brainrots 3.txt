@@ -7,9 +7,9 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - Escape Maze",
+    Title = "MoonVex - Escape Maze",
     Icon = "sparkles",
-    Author = "Virex",
+    Author = "MoonVex",
     Folder = "VirexEscapeMaze",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
@@ -129,7 +129,7 @@ MazeSec:Button({
         if LocalPlayer.Character then
             LocalPlayer.Character:MoveTo(MazeState.SafePosition)
             WindUI:Notify({
-                Title = "Virex Escape Maze",
+                Title = "MoonVex Escape Maze",
                 Content = "Moved to safe position.",
                 Duration = 3
             })
