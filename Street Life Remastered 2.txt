@@ -1,17 +1,17 @@
--- Virex Hub | Street Life Remastered (WindUI)
+-- MoonVex Hub | Street Life Remastered
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local LocalPlayer = Players.LocalPlayer
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
+local MoonVex = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/refs/heads/main/dist/main.lua"))()
 
-local Window = WindUI:CreateWindow({
-    Title = "Virex - Street Life",
-    Icon = "map-pin",
-    Author = "Virex",
-    Folder = "VirexStreetLife",
+local Window = MoonVex:CreateWindow({
+    Title = "MoonVex - Street Life",
+    Icon = "moon",
+    Author = "MoonVex",
+    Folder = "MoonVexStreetLife",
     Theme = "Midnight",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -44,7 +44,7 @@ RunService.Stepped:Connect(function()
     end
 end)
 
-local StreetTab = Window:Tab({ Title = "Street", Icon = "shield" })
+local StreetTab = Window:Tab({ Title = "Street", Icon = "moon" })
 local StreetSec = StreetTab:Section({ Title = "Character & Street", Box = true, Opened = true })
 
 StreetSec:Toggle({
@@ -81,8 +81,8 @@ StreetSec:Button({
         local spawn = Workspace:FindFirstChildWhichIsA("SpawnLocation", true)
         if hrp and spawn then
             hrp.CFrame = spawn.CFrame + Vector3.new(0, 4, 0)
-            WindUI:Notify({
-                Title = "Virex Street Life",
+            MoonVex:Notify({
+                Title = "MoonVex Street Life",
                 Content = "Teleported to spawn.",
                 Duration = 3
             })
