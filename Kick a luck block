@@ -6,7 +6,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local myGui = Instance.new("ScreenGui")
-myGui.Name = "Virex_KickLucky"
+myGui.Name = "MoonVex_KickLucky"
 myGui.ResetOnSpawn = false
 myGui.Parent = playerGui
 
@@ -70,7 +70,7 @@ getKeyBtn.Font = Enum.Font.GothamBold
 Instance.new("UICorner", getKeyBtn)
 
 getKeyBtn.MouseButton1Click:Connect(function()
-    setclipboard("virexhub")
+    setclipboard("moonvexhub")
     getKeyBtn.Text = "KEY COPIED!"
     task.wait(2)
     getKeyBtn.Text = "GET KEY"
