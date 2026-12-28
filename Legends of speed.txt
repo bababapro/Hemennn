@@ -1,6 +1,5 @@
 -- =====================================================================
---   MADE BY deepseek-v4-flash INSIDE PROJECT UAI
---   VEROX HUB | Legends of Speed
+--   MADE BY MoonVex HUB | Legends of Speed
 -- =====================================================================
 --
 --   >> WINDUI EDITION  (file: los_autofarm_v5_ui.lua)
@@ -84,17 +83,17 @@ local GF = nil
 pcall(function() GF = require(RS:WaitForChild("globalFunctions")) end)
 
 local MONO = {
-    bg = Color3.fromRGB(18, 18, 20),
-    panel = Color3.fromRGB(26, 26, 30),
-    panel2 = Color3.fromRGB(34, 34, 40),
-    border = Color3.fromRGB(48, 48, 56),
-    text = Color3.fromRGB(235, 235, 240),
-    sub = Color3.fromRGB(150, 150, 160),
-    accent = Color3.fromRGB(200, 200, 210),
+    bg = Color3.fromRGB(10, 14, 26),
+    panel = Color3.fromRGB(18, 22, 38),
+    panel2 = Color3.fromRGB(24, 30, 50),
+    border = Color3.fromRGB(48, 60, 90),
+    text = Color3.fromRGB(230, 235, 245),
+    sub = Color3.fromRGB(150, 165, 190),
+    accent = Color3.fromRGB(100, 150, 220),
     success = Color3.fromRGB(120, 255, 160),
     warn = Color3.fromRGB(255, 200, 90),
     danger = Color3.fromRGB(255, 90, 90),
-    rare = Color3.fromRGB(180, 140, 255),
+    rare = Color3.fromRGB(140, 180, 255),
 }
 
 local state = {
@@ -125,9 +124,9 @@ local GENV = _G
 pcall(function()
     if type(getgenv) == "function" then GENV = getgenv() end
 end)
-local INSTANCE_ID = (GENV.__VEROX_HUB_ID or 0) + 1
-GENV.__VEROX_HUB_ID = INSTANCE_ID
-local function isCurrent() return GENV.__VEROX_HUB_ID == INSTANCE_ID end
+local INSTANCE_ID = (GENV.__MOONVEX_HUB_ID or 0) + 1
+GENV.__MOONVEX_HUB_ID = INSTANCE_ID
+local function isCurrent() return GENV.__MOONVEX_HUB_ID == INSTANCE_ID end
 
 -- replaced with the real thing once the GUI exists (declared here so every loop
 -- below can report through it)
@@ -141,10 +140,10 @@ state.keepNames = {}
 local function spawnLoop(fn)
     local co = coroutine.create(function()
         local ok, err = pcall(fn)
-        if not ok then warn("[VEROX HUB] loop error: " .. tostring(err)) end
+        if not ok then warn("[MOONVEX HUB] loop error: " .. tostring(err)) end
     end)
     local ok, err = coroutine.resume(co)
-    if not ok then warn("[VEROX HUB] loop error: " .. tostring(err)) end
+    if not ok then warn("[MOONVEX HUB] loop error: " .. tostring(err)) end
     return co
 end
 
@@ -1101,36 +1100,36 @@ local function chestLoop()
 end
 
 -- =====================================================================
---   UI LAYER - VEROX HUB / WINDUI (RED THEME)
+--   UI LAYER - MOONVEX HUB / WINDUI (BLUE THEME)
 --   Farm logic above and all game-state logic below remain unchanged.
 -- =====================================================================
-local WINDUI_URL = "https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"
+local WINDUI_URL = "https://github.com/ummarxfarooq/MoonVex/releases/latest/download/main.lua"
 local libOk, WindUI = pcall(function()
     return loadstring(game:HttpGet(WINDUI_URL))()
 end)
 if not libOk or type(WindUI) ~= "table" or type(WindUI.CreateWindow) ~= "function" then
-    error("[Verox Hub] WindUI could not be loaded: " .. tostring(WindUI))
+    error("[MoonVex Hub] WindUI could not be loaded: " .. tostring(WindUI))
 end
 
 -- Derive a complete theme from WindUI's built-in Dark theme and recolor its
 -- interactive accents. This avoids depending on undocumented theme fields.
-local redTheme = {}
-for k, v in pairs(WindUI.Themes.Dark) do redTheme[k] = v end
-redTheme.Name = "VeroxRed"
-redTheme.Primary = Color3.fromRGB(255, 48, 58)
-redTheme.Accent = Color3.fromRGB(255, 48, 58)
-redTheme.Button = Color3.fromRGB(210, 35, 45)
-redTheme.Slider = Color3.fromRGB(255, 48, 58)
-redTheme.Toggle = Color3.fromRGB(255, 48, 58)
-redTheme.Checkbox = Color3.fromRGB(255, 48, 58)
-WindUI:AddTheme(redTheme)
+local blueTheme = {}
+for k, v in pairs(WindUI.Themes.Dark) do blueTheme[k] = v end
+blueTheme.Name = "MoonVexBlue"
+blueTheme.Primary = Color3.fromRGB(60, 130, 255)
+blueTheme.Accent = Color3.fromRGB(60, 130, 255)
+blueTheme.Button = Color3.fromRGB(40, 100, 220)
+blueTheme.Slider = Color3.fromRGB(60, 130, 255)
+blueTheme.Toggle = Color3.fromRGB(60, 130, 255)
+blueTheme.Checkbox = Color3.fromRGB(60, 130, 255)
+WindUI:AddTheme(blueTheme)
 
 local window = WindUI:CreateWindow({
-    Title = "VEROX HUB",
-    Icon = "zap",
-    Author = "By WozzyLaco",
-    Folder = "VeroxHub",
-    Theme = "VeroxRed",
+    Title = "MOONVEX HUB",
+    Icon = "moon",
+    Author = "By MoonVex",
+    Folder = "MoonVexHub",
+    Theme = "MoonVexBlue",
     Size = UDim2.fromOffset(600, 520),
     Transparent = false,
     Acrylic = false,
@@ -1160,7 +1159,7 @@ local function notify(text, tone)
     elseif tone == "bad" then kind = "Error"
     elseif tone == "warn" then kind = "Warning" end
     WindUI:Notify({
-        Title = "VEROX HUB",
+        Title = "MOONVEX HUB",
         Content = tostring(text or ""),
         Duration = 4,
         Icon = "bell",
@@ -1169,7 +1168,7 @@ end
 
 local function makeText(tab, title, body)
     uiBuildYield()
-    local p tab:Paragraph({ Title = tostring(title or "VEROX HUB"), Desc = tostring(body or "") })
+    local p tab:Paragraph({ Title = tostring(title or "MOONVEX HUB"), Desc = tostring(body or "") })
     local obj = { _paragraph = p, _body = tostring(body or "") }
     function obj:SetText(value)
         self._body = tostring(value or "")
@@ -1481,7 +1480,7 @@ local function syncControls()
 end)
     if not ok and not U.syncWarned then
         U.syncWarned = true
-        warn("[VEROX HUB] control sync error: " .. tostring(err))
+        warn("[MOONVEX HUB] control sync error: " .. tostring(err))
     end
 end
 
@@ -2031,10 +2030,10 @@ ctlSec:Keybind({
     end,
 })
 
--- ============ VEROX HUB SETTINGS ============
+-- ============ MOONVEX HUB SETTINGS ============
 local cfgSec = statusTab:Section({
-    Title = "Verox Hub Settings",
-    Description = "Red theme | RightControl opens/closes the interface | Settings are session-based.",
+    Title = "MoonVex Hub Settings",
+    Description = "Blue theme | RightControl opens/closes the interface | Settings are session-based.",
 })
 
 cfgSec:Button({
@@ -2052,7 +2051,7 @@ cfgSec:Button({
 
 cfgSec:Paragraph({
     Title = "Interface",
-    Content = "VEROX HUB • Legends of Speed • WindUI red edition. Use RightControl to toggle the window.",
+    Content = "MOONVEX HUB • Legends of Speed • WindUI blue edition. Use RightControl to toggle the window.",
 })
 
 -- keep list: the field is a command box, and it mirrors the live list whenever
@@ -2284,13 +2283,13 @@ do
         end)
         if not ok and not warned then
             warned = true
-            warn("[VEROX HUB] refresh error: " .. tostring(err))
+            warn("[MOONVEX HUB] refresh error: " .. tostring(err))
         end
     end)
     addConnection(conn)
 end
 
-print("[VEROX HUB | WINDUI] loaded. Window 'VEROX HUB'. "
+print("[MOONVEX HUB | WINDUI] loaded. Window 'MOONVEX HUB'. "
     .. "Hatch = openCrystalRemote:InvokeServer(\"openCrystal\", \"<Name> Crystal\"). "
     .. #crystals .. " crystals, "
     .. (function() local n = 0 for _ in pairs(priceOf) do n = n + 1 end return n end)()
