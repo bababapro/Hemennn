@@ -11,10 +11,10 @@ local env = getgenv()
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - Illegal Soccer",
+    Title = "MoonVex - Illegal Soccer",
     Icon = "goal",
-    Author = "Virex",
-    Folder = "VirexIllegalSoccer",
+    Author = "MoonVex",
+    Folder = "MoonVexIllegalSoccer",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -157,7 +157,7 @@ MoveSec:Button({
             hum.JumpPower = 50
         end
         WindUI:Notify({
-            Title = "Virex",
+            Title = "MoonVex",
             Content = "Movement settings restored to default.",
             Duration = 3
         })
