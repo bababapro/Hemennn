@@ -1,5 +1,5 @@
 -- ============================================================
--- +1 Tongue Escape | Virex UI
+-- +1 Tongue Escape | MoonVex UI
 -- ============================================================
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -13,8 +13,8 @@ local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local LocalPlayer = Players.LocalPlayer
 
--- Virex Library
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/jakeybeer/Kryvex/main/Kryvex.lua"))()
+-- MoonVex Library
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/main/MoonVex.lua"))()
 
 -- ============================================================
 -- State
@@ -431,7 +431,7 @@ local function startLoop(name)
     task.spawn(function()
         while l.running and l.gen == gen and not Library.Unloaded do
             local ok, err = pcall(l.fn)
-            if not ok then warn("[Virex:Loop:" .. name .. "] " .. tostring(err)) end
+            if not ok then warn("[MoonVex:Loop:" .. name .. "] " .. tostring(err)) end
             if not l.running or l.gen ~= gen then break end
             task.wait(l.interval)
         end
@@ -447,8 +447,8 @@ end
 -- UI
 -- ============================================================
 local Window = Library:CreateWindow({
-    Title = "Virex | +1 Tongue Escape",
-    Footer = "Virex UI | v0.1",
+    Title = "MoonVex | +1 Tongue Escape",
+    Footer = "MoonVex UI | v0.1",
     Icon = 78539693571783,
     NotifySide = "Right",
 })
@@ -489,7 +489,7 @@ end })
 
 local socials = Tabs.Info:AddRightGroupbox("Socials", "link")
 socials:AddButton({ Text = "Discord", Func = function()
-    if setclipboard then setclipboard("https://discord.gg/virex"); Library:Notify("Copied Virex Discord") end
+    if setclipboard then setclipboard("https://discord.gg/moonvex"); Library:Notify("Copied MoonVex Discord") end
 end })
 
 task.spawn(function()
@@ -843,5 +843,5 @@ task.spawn(function()
     end)
 end)
 
-Library:Notify("Virex loaded for +1 Tongue Escape")
+Library:Notify("MoonVex loaded for +1 Tongue Escape")
 if Library.Toggles.HideUiOnStart.Value then Library:Toggle(false) end
