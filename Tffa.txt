@@ -1,5 +1,5 @@
--- [[ VIREX | TFFA - Güvenli Versiyon ]] --
--- Rebranded by Virex
+-- [[ MoonVex | TFFA - Güvenli Versiyon ]] --
+-- Rebranded by MoonVex
 
 -- ============================================================
 -- 1. GÜVENLİ UI YÜKLEME
@@ -29,29 +29,29 @@ for _, url in ipairs(UI_URLS) do
         break
     else
         uiError = tostring(result)
-        warn("[Virex] UI yüklenemedi: " .. uiError)
+        warn("[MoonVex] UI yüklenemedi: " .. uiError)
     end
 end
 
 if not module then
     -- Fallback: basit manuel UI
-    warn("[Virex] Tüm UI URL'leri başarısız. Basit UI oluşturuluyor...")
+    warn("[MoonVex] Tüm UI URL'leri başarısız. Basit UI oluşturuluyor...")
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "VirexFallback"
+    ScreenGui.Name = "MoonVexFallback"
     ScreenGui.ResetOnSpawn = false
     ScreenGui.Parent = game:GetService("CoreGui")
 
     local Frame = Instance.new("Frame")
     Frame.Size = UDim2.new(0, 400, 0, 300)
     Frame.Position = UDim2.new(0.5, -200, 0.5, -150)
-    Frame.BackgroundColor3 = Color3.fromRGB(20, 20, 35)
+    Frame.BackgroundColor3 = Color3.fromRGB(15, 15, 30)
     Frame.BorderSizePixel = 0
     Frame.Parent = ScreenGui
 
     local Title = Instance.new("TextLabel")
     Title.Size = UDim2.new(1, 0, 0, 40)
-    Title.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
-    Title.Text = "Virex | TFFA (Fallback)"
+    Title.BackgroundColor3 = Color3.fromRGB(40, 60, 120)
+    Title.Text = "MoonVex | TFFA (Fallback)"
     Title.TextColor3 = Color3.new(1,1,1)
     Title.Font = Enum.Font.GothamBold
     Title.TextSize = 18
@@ -322,23 +322,22 @@ end
 local Window
 local ok, err = pcall(function()
     Window = module:CreateWindow({
-        Title = "  Virex | TFFA ",
+        Title = "  MoonVex | TFFA ",
         MinWidth = 560,
         MinHeight = 540,
     })
 end)
 
 if not ok or not Window then
-    warn("[Virex] CreateWindow başarısız: " .. tostring(err))
-    -- Fallback: sadece konsola yaz
+    warn("[MoonVex] CreateWindow başarısız: " .. tostring(err))
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "VirexError"
+    ScreenGui.Name = "MoonVexError"
     ScreenGui.ResetOnSpawn = false
     ScreenGui.Parent = game:GetService("CoreGui")
     local F = Instance.new("Frame")
     F.Size = UDim2.new(0, 400, 0, 150)
     F.Position = UDim2.new(0.5, -200, 0.5, -75)
-    F.BackgroundColor3 = Color3.fromRGB(30, 30, 50)
+    F.BackgroundColor3 = Color3.fromRGB(20, 20, 40)
     F.Parent = ScreenGui
     local L = Instance.new("TextLabel")
     L.Size = UDim2.new(1, -20, 1, -20)
@@ -348,14 +347,14 @@ if not ok or not Window then
     L.Font = Enum.Font.Gotham
     L.TextSize = 14
     L.TextWrapped = true
-    L.Text = "Virex yüklenemedi!\n\nHata: " .. tostring(err) .. "\n\nExecutor'ının loadstring ve HTTP desteğini kontrol et."
+    L.Text = "MoonVex yüklenemedi!\n\nHata: " .. tostring(err) .. "\n\nExecutor'ının loadstring ve HTTP desteğini kontrol et."
     L.Parent = F
     return
 end
 
 local autoFarmTab = Window:CreateTab("Auto Farm")
 local playerTab = Window:CreateTab("Player")
-local virexTab = Window:CreateTab("Virex")
+local moonvexTab = Window:CreateTab("MoonVex")
 
 -- ============================================================
 -- 7. AUTO FARM MANTIĞI
@@ -667,18 +666,18 @@ playerTab:AddDropdown("Select Mutations To Sell", v35, function(v) tbl10 = v end
 playerTab:AddDropdown("Select Animals To Sell", tbl8, function(v) tbl11 = v end)
 
 -- ============================================================
--- 10. VIREX SEKMESİ
+-- 10. MOONVEX SEKMESİ
 -- ============================================================
-virexTab:AddLabel("Virex | TFFA")
-virexTab:AddLabel("Version: 2.1 (Safe Mode)")
-virexTab:AddLabel("Yazar: virex.gg")
-virexTab:AddSeparator()
+moonvexTab:AddLabel("MoonVex | TFFA")
+moonvexTab:AddLabel("Version: 2.1 (Safe Mode)")
+moonvexTab:AddLabel("Yazar: MoonVex")
+moonvexTab:AddSeparator()
 
 local kFull = false
 local kAFK = false
 local kRespawn = false
 
-virexTab:AddToggle("Fullbright", function(s)
+moonvexTab:AddToggle("Fullbright", function(s)
     kFull = s
     if s then
         Lighting.Brightness = 3
@@ -693,7 +692,7 @@ virexTab:AddToggle("Fullbright", function(s)
     end
 end, false)
 
-virexTab:AddToggle("Anti-AFK", function(s)
+moonvexTab:AddToggle("Anti-AFK", function(s)
     kAFK = s
     if s then
         task.spawn(function()
@@ -712,7 +711,7 @@ virexTab:AddToggle("Anti-AFK", function(s)
     end
 end, false)
 
-virexTab:AddToggle("Auto Respawn", function(s)
+moonvexTab:AddToggle("Auto Respawn", function(s)
     kRespawn = s
     if s then
         task.spawn(function()
@@ -730,7 +729,7 @@ virexTab:AddToggle("Auto Respawn", function(s)
     end
 end, false)
 
-virexTab:AddButton("Discord Join", function()
+moonvexTab:AddButton("Discord Join", function()
     setclipboard("https://discord.gg/Rh3nJEFHd")
-    print("[Virex] Discord linki panoya kopyalandı!")
+    print("[MoonVex] Discord linki panoya kopyalandı!")
 end)
