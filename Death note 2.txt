@@ -7,10 +7,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Kryvex - Death Note",
+    Title = "MoonVex - Death Note",
     Icon = "skull",
     Author = "WozzyLaco",
-    Folder = "VirexDeathNote",
+    Folder = "MoonVexDeathNote",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -40,7 +40,7 @@ local function giveDeathNoteTool()
     if not backpack or backpack:FindFirstChild("Virex Death Note") then return end
 
     local tool = Instance.new("Tool")
-    tool.Name = "Virex Death Note"
+    tool.Name = "MoonVex Death Note"
     tool.RequiresHandle = true
 
     local handle = Instance.new("Part")
@@ -75,7 +75,7 @@ ActionSec:Button({
     Callback = function()
         local ok = eliminateTargetByName(TargetName)
         WindUI:Notify({
-            Title = "Kryvex Death Note",
+            Title = "MoonVex Death Note",
             Content = ok and ("Eliminated target matching: " .. TargetName) or "Target not found.",
             Duration = 3
         })
@@ -87,7 +87,7 @@ ActionSec:Button({
     Callback = function()
         giveDeathNoteTool()
         WindUI:Notify({
-            Title = "Kryvex Death Note",
+            Title = "MoonVex Death Note",
             Content = "Added Kryvex Death Note to your backpack.",
             Duration = 3
         })
@@ -103,7 +103,7 @@ ActionSec:Button({
             hum.Health = hum.MaxHealth
         end
         WindUI:Notify({
-            Title = "Kryvex Death Note",
+            Title = "MoonVex Death Note",
             Content = "Health restored.",
             Duration = 3
         })
