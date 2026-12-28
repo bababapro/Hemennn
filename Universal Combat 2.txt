@@ -1,4 +1,4 @@
--- Virex Hub | Universal Combat & Visuals (WindUI)
+-- MoonVex Hub | Universal Combat & Visuals (WindUI)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -7,10 +7,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - Universal",
+    Title = "MoonVex - Universal",
     Icon = "eye",
-    Author = "Virex",
-    Folder = "VirexUniversal",
+    Author = "MoonVex",
+    Folder = "MoonVexUniversal",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
