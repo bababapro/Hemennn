@@ -99,7 +99,7 @@ local function tp()
 
     if not hrp or not hum then
         Rayfield:Notify({
-            Title = "Kryvex Hub",
+            Title = "MoonVex Hub",
             Content = "https://discord.gg/Z9reQuAsm",
             Duration = 2
         })
@@ -109,7 +109,7 @@ local function tp()
     local cf = getTop()
     if not cf then
         Rayfield:Notify({
-            Title = "kryvex hub",
+            Title = "MoonVex hub",
             Content = "https://discord.gg/Z9reQuAsm",
             Duration = 3.5
         })
@@ -128,7 +128,7 @@ local function tp()
     hrp.AssemblyAngularVelocity = Vector3.zero
 
     Rayfield:Notify({
-        Title = "Kryvex Hub",
+        Title = "MoonVex Hub",
         Content = "https://discord.gg/Z9reQuAsm",
         Duration = 2.5
     })
