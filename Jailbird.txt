@@ -10,10 +10,10 @@ local Camera = Workspace.CurrentCamera
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - Jailbird",
+    Title = "MoonVex - Jailbird",
     Icon = "crosshair",
-    Author = "Virex",
-    Folder = "VirexJailbird",
+    Author = "MoonVex",
+    Folder = "MoonVexJailbird",
     Theme = "Violet",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
