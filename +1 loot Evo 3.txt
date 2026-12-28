@@ -8,10 +8,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - +1 Loot Evo",
+    Title = "MoonVex - +1 Loot Evo",
     Icon = "flame",
     Author = "By WozzyLaco",
-    Folder = "VirexLootEvo",
+    Folder = "MoonVexLootEvo",
     Theme = "Dark",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
@@ -114,7 +114,7 @@ UtilSec:Button({
             end
         end
         WindUI:Notify({
-            Title = "Kryvex",
+            Title = "MoonVex",
             Content = "Teleported to main hall area.",
             Duration = 3
         })
