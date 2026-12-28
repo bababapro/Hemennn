@@ -1,37 +1,37 @@
 --[=[
     
-    ██╗   ██╗██╗██████╗ ███████╗██╗  ██╗
-    ██║   ██║██║██╔══██╗██╔════╝╚██╗██╔╝
-    ██║   ██║██║██████╔╝█████╗   ╚███╔╝ 
-    ╚██╗ ██╔╝██║██╔══██╗██╔══╝   ██╔██╗ 
-     ╚████╔╝ ██║██║  ██║███████╗██╔╝ ██╗
-      ╚═══╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+    ███╗   ███╗ ██████╗  ██████╗ ███╗   ██╗██╗   ██╗███████╗██╗  ██╗
+    ████╗ ████║██╔═══██╗██╔═══██╗████╗  ██║██║   ██║██╔════╝╚██╗██╔╝
+    ██╔████╔██║██║   ██║██║   ██║██╔██╗ ██║██║   ██║█████╗   ╚███╔╝ 
+    ██║╚██╔╝██║██║   ██║██║   ██║██║╚██╗██║╚██╗ ██╔╝██╔══╝   ██╔██╗ 
+    ██║ ╚═╝ ██║╚██████╔╝╚██████╔╝██║ ╚████║ ╚████╔╝ ███████╗██╔╝ ██╗
+    ╚═╝     ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝
 
-                     V I R E X   H U B
+                     M O O N V E X   H U B
                         CUSTOM EDITION
 
     ────────────────────────────────────────────────────────
 
-    PROJECT          : VIREX HUB
+    PROJECT          : MOONVEX HUB
     BASED ON         : HORIZON HUB (OPEN SOURCE)
-    ATTRIBUTION      : REBRANDED FOR VIREX
+    ATTRIBUTION      : REBRANDED FOR MOONVEX
 
-    Converted and customized to Virex Hub.
+    Converted and customized to MoonVex Hub.
     Original open-source structure preserved with full
-    Virex naming, folders, UI titles, and warnings.
+    MoonVex naming, folders, UI titles, and warnings.
 
     ────────────────────────────────────────────────────────
 
-                     VIREX HUB © 2026
+                     MOONVEX HUB © 2026
                   BUILT DIFFERENT. BUILT TO LAST.
 
 ]=]
 
 local WindUI = nil
 local WindUIOk = pcall(function()
-    WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+    WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/main/dist/main.lua"))()
 end)
-if not WindUIOk or not WindUI then warn("Virex Hub: WindUI failed to load, check your internet connection."); return end
+if not WindUIOk or not WindUI then warn("MoonVex Hub: WindUI failed to load, check your internet connection."); return end
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -107,7 +107,7 @@ local function createEffect(pos)
     p.Anchored = true
     p.CanCollide = false
     p.Material = Enum.Material.Neon
-    p.Color = Color3.fromRGB(220, 38, 38)
+    p.Color = Color3.fromRGB(60, 130, 255)
     p.Transparency = 0.3
     p.Parent = workspace
     task.spawn(function()
@@ -190,11 +190,11 @@ local lockedCFrame = nil
 local posLockConn = nil
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex Hub",
+    Title = "MoonVex Hub",
     SubTitle = "Bone Breaker Edition",
     TabWidth = 160,
     Size = UDim2.fromOffset(580, 460),
-    Folder = "VirexHub",
+    Folder = "MoonVexHub",
     Theme = "Midnight",
     Themeable = { Background = false },
     HidePanelBackground = true,
@@ -203,7 +203,7 @@ local Window = WindUI:CreateWindow({
     Icon = "solar:shield-check-bold-duotone",
     Topbar = { Height = 44, ButtonsType = "Default" },
     OpenButton = {
-        Title = "Virex Hub",
+        Title = "MoonVex Hub",
         CornerRadius = UDim.new(1, 0),
         StrokeThickness = 2,
         Enabled = true,
@@ -211,8 +211,8 @@ local Window = WindUI:CreateWindow({
         OnlyMobile = false,
         Scale = 1.15,
         Color = ColorSequence.new(
-            Color3.fromHex("#FF6B6B"),
-            Color3.fromHex("#FF8E53")
+            Color3.fromHex("#4A8BFF"),
+            Color3.fromHex("#6F5BFF")
         ),
     },
     User = {
@@ -220,7 +220,7 @@ local Window = WindUI:CreateWindow({
         Anonymous = false,
         Callback = function()
             WindUI:Notify({
-                Title = "Virex Profile",
+                Title = "MoonVex Profile",
                 Content = LocalPlayer.DisplayName .. " • @" .. LocalPlayer.Name,
                 Icon = "solar:user-bold",
                 Duration = 3,
@@ -236,7 +236,7 @@ Window:Tag({ Title = "v1.2", Icon = "solar:tag-bold", Color = Purple, Border = t
 local fpsTag = Window:Tag({ Title = "FPS: --", Icon = "solar:cpu-bolt-bold", Color = Green, Border = true })
 local pingTag = Window:Tag({ Title = "Ping: --ms", Icon = "solar:radar-bold", Color = Yellow, Border = true })
 
-Window:Tag({ Title = "✦ Virex Quality", Icon = "solar:shield-check-bold", Color = Purple, Border = true })
+Window:Tag({ Title = "✦ MoonVex Quality", Icon = "solar:shield-check-bold", Color = Purple, Border = true })
 
 task.spawn(function()
     while true do
@@ -257,7 +257,7 @@ local SettingsSection = Window:Section({ Title = "Settings" })
 
 local StrikeTab = FarmSection:Tab({
     Title = "Auto Strike",
-    Desc = "Virex bone breaker automation",
+    Desc = "MoonVex bone breaker automation",
     Icon = "solar:bone-broken-bold",
     IconColor = Red,
     IconShape = "Square",
@@ -265,7 +265,7 @@ local StrikeTab = FarmSection:Tab({
 })
 
 StrikeTab:Paragraph({
-    Title = "Virex Strike Center",
+    Title = "MoonVex Strike Center",
     Desc = "Choose a strike mode, tune your power, then start farming. Every hit uses forward velocity impact.",
     Image = "solar:bone-broken-bold",
     ImageSize = 36,
@@ -275,7 +275,7 @@ StrikeTab:Space()
 
 local ModeSection = StrikeTab:Section({
     Title = "Strike Mode",
-    Desc = "Select how Virex strikes. Each mode has unique velocity and interval.",
+    Desc = "Select how MoonVex strikes. Each mode has unique velocity and interval.",
     Box = true,
     BoxBorder = true,
     Opened = true,
@@ -304,7 +304,7 @@ local modeDropdown = ModeSection:Dropdown({
         if s and intervalPara and intervalPara.SetDesc then
             intervalPara:SetDesc("Interval: " .. tostring(s.int) .. " sec | Hits per cycle: " .. tostring(s.cnt))
         end
-        notify("Virex Strike", "Mode set to " .. tostring(val), "solar:target-bold")
+        notify("MoonVex Strike", "Mode set to " .. tostring(val), "solar:target-bold")
     end,
 })
 
@@ -320,7 +320,7 @@ ModeSection:Toggle({
     Value = true,
     Callback = function(state)
         showEffects = state
-        notify("Virex Effects", state and "Hit effects enabled." or "Hit effects disabled.", "solar:stars-bold")
+        notify("MoonVex Effects", state and "Hit effects enabled." or "Hit effects disabled.", "solar:stars-bold")
     end,
 })
 
@@ -347,7 +347,7 @@ PowerSection:Slider({
     Value = { Min = 10, Max = 200, Default = 100 },
     Callback = function(v)
         breaker.power = v / 100
-        notify("Virex Power", "Power set to " .. tostring(v) .. "%", "solar:bolt-bold")
+        notify("MoonVex Power", "Power set to " .. tostring(v) .. "%", "solar:bolt-bold")
     end,
 })
 
@@ -366,7 +366,7 @@ PowerSection:Slider({
     Value = { Min = 1, Max = 10, Default = 3 },
     Callback = function(v)
         effectSize = v
-        notify("Virex Effects", "Effect size set to " .. tostring(v), "solar:maximize-bold")
+        notify("MoonVex Effects", "Effect size set to " .. tostring(v), "solar:maximize-bold")
     end,
 })
 
@@ -374,7 +374,7 @@ StrikeTab:Space()
 
 local ControlSection = StrikeTab:Section({
     Title = "Automation Control",
-    Desc = "Start, stop, and automate the Virex bone breaking loop.",
+    Desc = "Start, stop, and automate the MoonVex bone breaking loop.",
     Box = true,
     BoxBorder = true,
     Opened = true,
@@ -390,10 +390,10 @@ ControlSection:Toggle({
     Callback = function(state)
         if state then
             startFarm()
-            notify("Virex Auto Strike", "Auto strike enabled on " .. breaker.mode .. " mode.", "solar:play-bold")
+            notify("MoonVex Auto Strike", "Auto strike enabled on " .. breaker.mode .. " mode.", "solar:play-bold")
         else
             stopFarm()
-            notify("Virex Auto Strike", "Auto strike disabled.", "solar:stop-bold")
+            notify("MoonVex Auto Strike", "Auto strike disabled.", "solar:stop-bold")
         end
     end,
 })
@@ -411,10 +411,10 @@ ControlSection:Toggle({
     Callback = function(state)
         if state then
             startFarm()
-            notify("Virex Auto Farm", "Auto farm sync enabled.", "solar:refresh-bold")
+            notify("MoonVex Auto Farm", "Auto farm sync enabled.", "solar:refresh-bold")
         else
             stopFarm()
-            notify("Virex Auto Farm", "Auto farm sync disabled.", "solar:refresh-bold")
+            notify("MoonVex Auto Farm", "Auto farm sync disabled.", "solar:refresh-bold")
         end
     end,
 })
@@ -432,7 +432,7 @@ StrikeGroup:Button({
     Justify = "Center",
     Callback = function()
         startFarm()
-        notify("Virex Strike", "Strike loop started.", "solar:play-circle-bold")
+        notify("MoonVex Strike", "Strike loop started.", "solar:play-circle-bold")
     end,
 })
 
@@ -447,7 +447,7 @@ StrikeGroup:Button({
     Justify = "Center",
     Callback = function()
         stopFarm()
-        notify("Virex Strike", "Strike loop stopped.", "solar:stop-circle-bold")
+        notify("MoonVex Strike", "Strike loop stopped.", "solar:stop-circle-bold")
     end,
 })
 
@@ -464,7 +464,7 @@ ManualGroup:Button({
     Justify = "Center",
     Callback = function()
         performHit()
-        notify("Virex Manual Hit", "Single strike executed.", "solar:sledgehammer-bold")
+        notify("MoonVex Manual Hit", "Single strike executed.", "solar:sledgehammer-bold")
     end,
 })
 
@@ -481,7 +481,7 @@ ManualGroup:Button({
         breaker.totalBones = 0
         breaker.maxDamage = 0
         breaker.dps = 0
-        notify("Virex Stats", "All counters reset.", "solar:restart-bold")
+        notify("MoonVex Stats", "All counters reset.", "solar:restart-bold")
     end,
 })
 
@@ -495,7 +495,7 @@ local StatsTab = FarmSection:Tab({
 })
 
 StatsTab:Paragraph({
-    Title = "Virex Live Statistics",
+    Title = "MoonVex Live Statistics",
     Desc = "Real time tracking of broken bones, hits per second, and maximum velocity.",
     Image = "solar:chart-bold",
     ImageSize = 36,
@@ -572,7 +572,7 @@ DetailSection:Toggle({
     Type = "Checkbox",
     Value = true,
     Callback = function(state)
-        notify("Virex Stats", state and "Broken bone tracking on." or "Broken bone tracking off.", "solar:bone-bold")
+        notify("MoonVex Stats", state and "Broken bone tracking on." or "Broken bone tracking off.", "solar:bone-bold")
     end,
 })
 
@@ -587,7 +587,7 @@ DetailSection:Toggle({
     Type = "Checkbox",
     Value = true,
     Callback = function(state)
-        notify("Virex Stats", state and "Velocity tracking on." or "Velocity tracking off.", "solar:rocket-bold")
+        notify("MoonVex Stats", state and "Velocity tracking on." or "Velocity tracking off.", "solar:rocket-bold")
     end,
 })
 
@@ -605,7 +605,7 @@ StatsGroup:Button({
     Callback = function()
         local text = "Broken: " .. breaker.totalBones .. " | Hits/sec: " .. breaker.dps .. " | Max Vel: " .. breaker.maxDamage
         if setclipboard then setclipboard(text) end
-        notify("Virex Stats", "Stats copied: " .. text, "solar:copy-bold")
+        notify("MoonVex Stats", "Stats copied: " .. text, "solar:copy-bold")
     end,
 })
 
@@ -622,7 +622,7 @@ StatsGroup:Button({
         breaker.totalBones = 0
         breaker.maxDamage = 0
         breaker.dps = 0
-        notify("Virex Stats", "Statistics cleared.", "solar:trash-bin-2-bold")
+        notify("MoonVex Stats", "Statistics cleared.", "solar:trash-bin-2-bold")
     end,
 })
 
@@ -636,7 +636,7 @@ local MovementTab = TeleportSection:Tab({
 })
 
 MovementTab:Paragraph({
-    Title = "Virex Movement Utilities",
+    Title = "MoonVex Movement Utilities",
     Desc = "Forward dash, upward boost, and position lock to control your breaker character.",
     Image = "solar:map-point-bold",
     ImageSize = 36,
@@ -664,7 +664,7 @@ DashSection:Slider({
     Step = 10,
     Value = { Min = 50, Max = 500, Default = 200 },
     Callback = function(v)
-        notify("Virex Dash", "Dash power set to " .. tostring(v), "solar:running-bold")
+        notify("MoonVex Dash", "Dash power set to " .. tostring(v), "solar:running-bold")
     end,
 })
 
@@ -687,9 +687,9 @@ DashGroup:Button({
             bv.Velocity = root.CFrame.LookVector * (150 * breaker.power)
             bv.Parent = root
             Debris:AddItem(bv, 0.15)
-            notify("Virex Dash", "Forward dash executed.", "solar:arrow-right-bold")
+            notify("MoonVex Dash", "Forward dash executed.", "solar:arrow-right-bold")
         else
-            notify("Virex Dash", "No character found.", "solar:close-circle-bold")
+            notify("MoonVex Dash", "No character found.", "solar:close-circle-bold")
         end
     end,
 })
@@ -711,9 +711,9 @@ DashGroup:Button({
             bv.Velocity = Vector3.new(0, 200 * breaker.power, 0)
             bv.Parent = root
             Debris:AddItem(bv, 0.15)
-            notify("Virex Boost", "Upward boost executed.", "solar:arrow-up-bold")
+            notify("MoonVex Boost", "Upward boost executed.", "solar:arrow-up-bold")
         else
-            notify("Virex Boost", "No character found.", "solar:close-circle-bold")
+            notify("MoonVex Boost", "No character found.", "solar:close-circle-bold")
         end
     end,
 })
@@ -748,9 +748,9 @@ LockSection:Toggle({
                         h.CFrame = lockedCFrame
                     end
                 end)
-                notify("Virex Lock", "Your position is now locked.", "solar:lock-bold")
+                notify("MoonVex Lock", "Your position is now locked.", "solar:lock-bold")
             else
-                notify("Virex Lock", "No character found.", "solar:close-circle-bold")
+                notify("MoonVex Lock", "No character found.", "solar:close-circle-bold")
             end
         else
             if posLockConn then
@@ -758,7 +758,7 @@ LockSection:Toggle({
                 posLockConn = nil
             end
             lockedCFrame = nil
-            notify("Virex Lock", "Position lock released.", "solar:lock-keyhole-bold")
+            notify("MoonVex Lock", "Position lock released.", "solar:lock-keyhole-bold")
         end
     end,
 })
@@ -779,7 +779,7 @@ LockGroup:Button({
         if root then
             root.Velocity = Vector3.new(0, 0, 0)
             root.RotVelocity = Vector3.new(0, 0, 0)
-            notify("Virex Physics", "Velocity cleared.", "solar:stop-bold")
+            notify("MoonVex Physics", "Velocity cleared.", "solar:stop-bold")
         end
     end,
 })
@@ -798,9 +798,9 @@ LockGroup:Button({
         local hum = char and char:FindFirstChildOfClass("Humanoid")
         if hum then
             hum.Health = 0
-            notify("Virex Respawn", "Respawning character.", "solar:refresh-bold")
+            notify("MoonVex Respawn", "Respawning character.", "solar:refresh-bold")
         else
-            notify("Virex Respawn", "No humanoid found.", "solar:close-circle-bold")
+            notify("MoonVex Respawn", "No humanoid found.", "solar:close-circle-bold")
         end
     end,
 })
@@ -815,7 +815,7 @@ local ConfigTab = InterfaceSection:Tab({
 })
 
 ConfigTab:Paragraph({
-    Title = "Virex Config Manager",
+    Title = "MoonVex Config Manager",
     Desc = "Save your current settings, load a saved config, or delete configs you no longer need.",
     Image = "solar:folder-with-files-bold",
     ImageSize = 36,
@@ -868,7 +868,7 @@ local AllConfigsDropdown = CfgSection:Dropdown({
         if ConfigNameInput and ConfigNameInput.Set then
             ConfigNameInput:Set(value)
         end
-        notify("Virex Config", "Selected config: " .. tostring(value), "solar:folder-open-bold")
+        notify("MoonVex Config", "Selected config: " .. tostring(value), "solar:folder-open-bold")
     end,
 })
 
@@ -890,7 +890,7 @@ ActionGroup:Button({
                 if cfg then
                     Window.CurrentConfig = cfg
                     cfg:Save()
-                    notify("Virex Config Saved", "'" .. ConfigName .. "' has been saved.", "solar:diskette-bold")
+                    notify("MoonVex Config Saved", "'" .. ConfigName .. "' has been saved.", "solar:diskette-bold")
                     if AllConfigsDropdown and AllConfigsDropdown.Refresh then
                         local configs = {}
                         pcall(function() configs = ConfigManager:AllConfigs() or {} end)
@@ -899,7 +899,7 @@ ActionGroup:Button({
                 end
             end)
         else
-            notify("Virex Config", "ConfigManager not available.", "solar:info-circle-bold")
+            notify("MoonVex Config", "ConfigManager not available.", "solar:info-circle-bold")
         end
     end,
 })
@@ -920,11 +920,11 @@ ActionGroup:Button({
                 if cfg then
                     Window.CurrentConfig = cfg
                     cfg:Load()
-                    notify("Virex Config Loaded", "'" .. ConfigName .. "' has been loaded.", "solar:import-bold")
+                    notify("MoonVex Config Loaded", "'" .. ConfigName .. "' has been loaded.", "solar:import-bold")
                 end
             end)
         else
-            notify("Virex Config", "ConfigManager not available.", "solar:info-circle-bold")
+            notify("MoonVex Config", "ConfigManager not available.", "solar:info-circle-bold")
         end
     end,
 })
@@ -949,18 +949,18 @@ ActionGroup:Button({
                 end
                 if cfg and cfg.Delete then
                     cfg:Delete()
-                    notify("Virex Config Deleted", "'" .. ConfigName .. "' has been deleted.", "solar:trash-bin-2-bold")
+                    notify("MoonVex Config Deleted", "'" .. ConfigName .. "' has been deleted.", "solar:trash-bin-2-bold")
                     if AllConfigsDropdown and AllConfigsDropdown.Refresh then
                         local configs = {}
                         pcall(function() configs = ConfigManager:AllConfigs() or {} end)
                         AllConfigsDropdown:Refresh(configs)
                     end
                 else
-                    notify("Virex Config", "Config '" .. ConfigName .. "' not found.", "solar:info-circle-bold")
+                    notify("MoonVex Config", "Config '" .. ConfigName .. "' not found.", "solar:info-circle-bold")
                 end
             end)
         else
-            notify("Virex Config", "ConfigManager not available.", "solar:info-circle-bold")
+            notify("MoonVex Config", "ConfigManager not available.", "solar:info-circle-bold")
         end
     end,
 })
@@ -977,7 +977,7 @@ CfgSection:Button({
     Callback = function()
         ConfigName = "default"
         if ConfigNameInput and ConfigNameInput.Set then ConfigNameInput:Set("default") end
-        notify("Virex Config", "Config name reset to default.", "solar:restart-bold")
+        notify("MoonVex Config", "Config name reset to default.", "solar:restart-bold")
     end,
 })
 
@@ -991,7 +991,7 @@ local SettingsTab = SettingsSection:Tab({
 })
 
 SettingsTab:Paragraph({
-    Title = "Virex Settings",
+    Title = "MoonVex Settings",
     Desc = "Configure toggle key, notifications, anti AFK, and hub lifecycle options.",
     Image = "solar:tuning-2-bold",
     ImageSize = 36,
@@ -1001,7 +1001,7 @@ SettingsTab:Space()
 
 local KeybindSection = SettingsTab:Section({
     Title = "Keybinds",
-    Desc = "Set the key to toggle Virex open and closed.",
+    Desc = "Set the key to toggle MoonVex open and closed.",
     Box = true,
     BoxBorder = true,
     Opened = true,
@@ -1010,7 +1010,7 @@ local KeybindSection = SettingsTab:Section({
 KeybindSection:Keybind({
     Flag = "MenuKeybind",
     Title = "Toggle Hub",
-    Desc = "Press this key to show or hide Virex Hub.",
+    Desc = "Press this key to show or hide MoonVex Hub.",
     Icon = "solar:keyboard-bold",
     IconColor = Blue,
     Value = "RightShift",
@@ -1018,7 +1018,7 @@ KeybindSection:Keybind({
         local ok, code = pcall(function() return Enum.KeyCode[v] end)
         if ok and code then
             Window:SetToggleKey(code)
-            notify("Virex Keybind", "Toggle key set to " .. tostring(v), "solar:keyboard-bold")
+            notify("MoonVex Keybind", "Toggle key set to " .. tostring(v), "solar:keyboard-bold")
         end
     end,
 })
@@ -1027,7 +1027,7 @@ SettingsTab:Space()
 
 local MiscSection = SettingsTab:Section({
     Title = "Miscellaneous",
-    Desc = "Additional Virex options and safety features.",
+    Desc = "Additional MoonVex options and safety features.",
     Box = true,
     BoxBorder = true,
     Opened = true,
@@ -1036,7 +1036,7 @@ local MiscSection = SettingsTab:Section({
 MiscSection:Toggle({
     Flag = "NotificationsEnabled",
     Title = "Notifications",
-    Desc = "Enable or disable all Virex notifications.",
+    Desc = "Enable or disable all MoonVex notifications.",
     Icon = "solar:bell-bold",
     IconColor = Yellow,
     Type = "Checkbox",
@@ -1044,7 +1044,7 @@ MiscSection:Toggle({
     Callback = function(state)
         notificationsEnabled = state
         if state then
-            notify("Virex Notifications", "Notifications enabled.", "solar:bell-bold")
+            notify("MoonVex Notifications", "Notifications enabled.", "solar:bell-bold")
         end
     end,
 })
@@ -1060,7 +1060,7 @@ MiscSection:Toggle({
     Type = "Checkbox",
     Value = false,
     Callback = function(state)
-        notify("Virex Auto Start", state and "Auto start enabled." or "Auto start disabled.", "solar:play-circle-bold")
+        notify("MoonVex Auto Start", state and "Auto start enabled." or "Auto start disabled.", "solar:play-circle-bold")
     end,
 })
 
@@ -1084,13 +1084,13 @@ MiscSection:Toggle({
                     VirtualUser:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
                 end)
             end)
-            notify("Virex Anti AFK", "Anti AFK enabled.", "solar:user-check-bold")
+            notify("MoonVex Anti AFK", "Anti AFK enabled.", "solar:user-check-bold")
         else
             if AntiAFKConn then
                 pcall(function() AntiAFKConn:Disconnect() end)
                 AntiAFKConn = nil
             end
-            notify("Virex Anti AFK", "Anti AFK disabled.", "solar:user-check-bold")
+            notify("MoonVex Anti AFK", "Anti AFK disabled.", "solar:user-check-bold")
         end
     end,
 })
@@ -1116,7 +1116,7 @@ HubGroup:Button({
                 end
             end)
         end
-        notify("Virex Settings", "Settings saved.", "solar:diskette-bold")
+        notify("MoonVex Settings", "Settings saved.", "solar:diskette-bold")
     end,
 })
 
@@ -1124,13 +1124,13 @@ HubGroup:Space()
 
 HubGroup:Button({
     Title = "Close Hub",
-    Desc = "Close the Virex Hub window.",
+    Desc = "Close the MoonVex Hub window.",
     Icon = "solar:close-circle-bold",
     IconColor = Red,
     Color = Red,
     Justify = "Center",
     Callback = function()
-        notify("Virex Hub", "Closing Virex Hub.", "solar:close-circle-bold")
+        notify("MoonVex Hub", "Closing MoonVex Hub.", "solar:close-circle-bold")
         task.wait(0.5)
         stopFarm()
         if posLockConn then pcall(function() posLockConn:Disconnect() end) end
@@ -1142,4 +1142,4 @@ HubGroup:Button({
 Window:SetToggleKey(Enum.KeyCode.RightShift)
 
 task.wait(1)
-notify("Virex Hub Loaded", "Welcome, " .. LocalPlayer.DisplayName .. "! Bone Breaker ready.", "solar:shield-check-bold", 5)
+notify("MoonVex Hub Loaded", "Welcome, " .. LocalPlayer.DisplayName .. "! Bone Breaker ready.", "solar:shield-check-bold", 5)
