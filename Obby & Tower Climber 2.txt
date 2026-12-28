@@ -9,10 +9,10 @@ local LocalPlayer = Players.LocalPlayer
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
 
 local Window = WindUI:CreateWindow({
-    Title = "Virex - Obby Climber",
+    Title = "MoonVex - Obby Climber",
     Icon = "trending-up",
-    Author = "Virex",
-    Folder = "VirexObbyClimber",
+    Author = "MoonVex",
+    Folder = "MoonVexObbyClimber",
     Theme = "Crimson",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
