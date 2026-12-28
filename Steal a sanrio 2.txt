@@ -1,4 +1,4 @@
--- Virex Hub | Steal a Sanrio (WindUI)
+-- MoonVex Hub | Steal a Sanrio
 
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
@@ -9,14 +9,14 @@ local UserInputService = game:GetService("UserInputService")
 local VirtualUser = game:GetService("VirtualUser")
 
 local LocalPlayer = Players.LocalPlayer
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
+local MoonVex = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/refs/heads/main/dist/main.lua"))()
 
-local Window = WindUI:CreateWindow({
-    Title = "Virex - Steal a Sanrio",
-    Icon = "crown",
-    Author = "Virex",
-    Folder = "VirexStealSanrio",
-    Theme = "Crimson",
+local Window = MoonVex:CreateWindow({
+    Title = "MoonVex - Steal a Sanrio",
+    Icon = "moon",
+    Author = "MoonVex",
+    Folder = "MoonVexStealSanrio",
+    Theme = "Midnight",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
     Resizable = true
@@ -51,7 +51,7 @@ local function executeFinishSteal()
 
     local playerGui = LocalPlayer:WaitForChild("PlayerGui")
     local overlay = Instance.new("ScreenGui")
-    overlay.Name = "VirexFinishOverlay"
+    overlay.Name = "MoonVexFinishOverlay"
     overlay.IgnoreGuiInset = true
     overlay.ResetOnSpawn = false
     overlay.Parent = playerGui
@@ -92,7 +92,7 @@ end
 
 -- Mini floating Finish Steal GUI
 local finishGui = Instance.new("ScreenGui")
-finishGui.Name = "VirexFinishStealGui"
+finishGui.Name = "MoonVexFinishStealGui"
 finishGui.Enabled = false
 finishGui.ResetOnSpawn = false
 finishGui.Parent = CoreGui
@@ -100,7 +100,7 @@ finishGui.Parent = CoreGui
 local finishFrame = Instance.new("Frame")
 finishFrame.Size = UDim2.fromOffset(250, 120)
 finishFrame.Position = UDim2.new(1, -270, 0, 24)
-finishFrame.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+finishFrame.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
 finishFrame.Active = true
 finishFrame.Draggable = true
 finishFrame.Parent = finishGui
@@ -111,7 +111,7 @@ closeBtn.Size = UDim2.fromOffset(24, 24)
 closeBtn.Position = UDim2.new(1, -28, 0, 6)
 closeBtn.Text = "X"
 closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeBtn.BackgroundColor3 = Color3.fromRGB(220, 38, 38)
+closeBtn.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
 closeBtn.Parent = finishFrame
 
 local finishBtn = Instance.new("TextButton")
@@ -119,7 +119,7 @@ finishBtn.Size = UDim2.new(1, -20, 0, 42)
 finishBtn.Position = UDim2.new(0, 10, 0, 64)
 finishBtn.Text = "Finish Steal"
 finishBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-finishBtn.BackgroundColor3 = Color3.fromRGB(220, 38, 38)
+finishBtn.BackgroundColor3 = Color3.fromRGB(60, 100, 200)
 finishBtn.Font = Enum.Font.GothamBold
 finishBtn.TextSize = 15
 finishBtn.Parent = finishFrame
@@ -203,7 +203,7 @@ local function setSanrioESP(enabled)
     for _, plr in ipairs(Players:GetPlayers()) do
         if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
             local hl = Instance.new("Highlight")
-            hl.FillColor = Color3.fromRGB(220, 38, 38)
+            hl.FillColor = Color3.fromRGB(60, 100, 200)
             hl.OutlineColor = Color3.fromRGB(255, 255, 255)
             hl.Adornee = plr.Character
             hl.Parent = CoreGui
@@ -222,7 +222,7 @@ local function setSanrioESP(enabled)
                 txt.Size = UDim2.fromScale(1, 1)
                 txt.BackgroundTransparency = 1
                 txt.Text = plr.Name
-                txt.TextColor3 = Color3.fromRGB(255, 80, 80)
+                txt.TextColor3 = Color3.fromRGB(120, 170, 255)
                 txt.Font = Enum.Font.GothamBold
                 txt.TextScaled = true
                 txt.Parent = bb
@@ -305,8 +305,8 @@ local function tpTo(pos)
     if hrp then hrp.CFrame = CFrame.new(pos) end
 end
 
-local MainTab = Window:Tab({ Title = "Main", Icon = "home" })
-local StealTab = Window:Tab({ Title = "Steal", Icon = "lock-open" })
+local MainTab = Window:Tab({ Title = "Main", Icon = "moon" })
+local StealTab = Window:Tab({ Title = "Steal", Icon = "moon" })
 local TpTab = Window:Tab({ Title = "Teleports", Icon = "map-pin" })
 local MoveTab = Window:Tab({ Title = "Movement", Icon = "rocket" })
 
