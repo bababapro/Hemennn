@@ -1,18 +1,18 @@
--- Virex Hub | Cross Rivers for Brainrots! (WindUI)
+-- MoonVex Hub | Cross Rivers for Brainrots!
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local LocalPlayer = Players.LocalPlayer
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/WindUI/refs/heads/main/dist/main.lua"))()
+local MoonVex = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/refs/heads/main/dist/main.lua"))()
 
-local Window = WindUI:CreateWindow({
-    Title = "Virex - Cross Rivers",
-    Icon = "waves",
-    Author = "Virex",
-    Folder = "VirexCrossRivers",
-    Theme = "Emerald",
+local Window = MoonVex:CreateWindow({
+    Title = "MoonVex - Cross Rivers",
+    Icon = "moon",
+    Author = "MoonVex",
+    Folder = "MoonVexCrossRivers",
+    Theme = "Midnight",
     Size = UDim2.fromOffset(780, 520),
     Transparent = true,
     Resizable = true
@@ -131,7 +131,7 @@ task.spawn(function()
     end
 end)
 
-local MainTab = Window:Tab({ Title = "Main", Icon = "bot" })
+local MainTab = Window:Tab({ Title = "Main", Icon = "moon" })
 local PlayerTab = Window:Tab({ Title = "Player", Icon = "user" })
 
 local AutoSec = MainTab:Section({ Title = "Automation", Box = true, Opened = true })
@@ -196,14 +196,14 @@ MoveSec:Button({
         local plot = getPlayerPlot()
         if plot and plot.PrimaryPart and LocalPlayer.Character then
             LocalPlayer.Character:MoveTo(plot.PrimaryPart.Position)
-            WindUI:Notify({
-                Title = "Virex",
+            MoonVex:Notify({
+                Title = "MoonVex",
                 Content = "Teleported to your plot.",
                 Duration = 3
             })
         else
-            WindUI:Notify({
-                Title = "Virex",
+            MoonVex:Notify({
+                Title = "MoonVex",
                 Content = "Plot not found yet.",
                 Duration = 3
             })
