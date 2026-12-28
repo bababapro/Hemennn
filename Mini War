@@ -1,10 +1,10 @@
--- Virex Hub | Mini War Auto Farm
+-- MoonVex Hub | Mini War Auto Farm
 
 if not game:IsLoaded() then
     game.Loaded:Wait()
 end
 
-local VirexHub = loadstring(game:HttpGet("https://pastebin.com/raw/Mfi9Nc27"))()
+local MoonVexHub = loadstring(game:HttpGet("https://pastebin.com/raw/Mfi9Nc27"))()
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -206,8 +206,8 @@ local Toggles = {}
 local CountLabels = {}
 
 for _, category in ipairs(categories) do
-    Tabs[category] = VirexHub:Tab(category, categoryIcons[category])
-    Sections[category] = Tabs[category]:Section("Virex Автофарм " .. category)
+    Tabs[category] = MoonVexHub:Tab(category, categoryIcons[category])
+    Sections[category] = Tabs[category]:Section("MoonVex Автофарм " .. category)
 
     Sections[category]:Toggle({
         Label = "Автофарм",
@@ -290,4 +290,4 @@ for _, category in ipairs(categories) do
     })
 end
 
-VirexHub.Notify("Virex Фарм", "Military + Farm + Houses загружены!", "success")
+MoonVexHub.Notify("MoonVex Фарм", "Military + Farm + Houses загружены!", "success")
