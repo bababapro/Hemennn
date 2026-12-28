@@ -1,7 +1,7 @@
 --[[
-  Verox Hub - Ninja Legends Autofarm v2
-  WindUI Edition | Kırmızı Tema | Key Yok
-  By WozzyLaco 🏴
+  MoonVex Hub - Ninja Legends Autofarm v2
+  WindUI Edition | Mavi Tema | Key Yok
+  By MoonVex
 ]]
 
 local Players = game:GetService("Players")
@@ -12,28 +12,28 @@ local VirtualUser = game:GetService("VirtualUser")
 local Workspace = game:GetService("Workspace")
 
 -- ============ WINDUI ============
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/MoonVex/refs/heads/main/dist/main.lua"))()
 
-local RedTheme = {
-    Name = "VeroxRed",
-    Accent = Color3.fromHex("#8B0000"),
-    Dialog = Color3.fromHex("#1a0505"),
-    Outline = Color3.fromHex("#ff3333"),
+local BlueTheme = {
+    Name = "MoonVexBlue",
+    Accent = Color3.fromHex("#1E3A8A"),
+    Dialog = Color3.fromHex("#0A1428"),
+    Outline = Color3.fromHex("#3B82F6"),
     Text = Color3.fromHex("#ffffff"),
-    Placeholder = Color3.fromHex("#cc6666"),
-    Background = Color3.fromHex("#0d0000"),
-    Button = Color3.fromHex("#cc0000"),
-    Icon = Color3.fromHex("#ff4444"),
-    Toggle = Color3.fromHex("#ff0000"),
-    Slider = Color3.fromHex("#ff3333"),
-    Checkbox = Color3.fromHex("#ff0000"),
-    ElementBackground = Color3.fromHex("#1f0a0a"),
+    Placeholder = Color3.fromHex("#93C5FD"),
+    Background = Color3.fromHex("#050B18"),
+    Button = Color3.fromHex("#2563EB"),
+    Icon = Color3.fromHex("#60A5FA"),
+    Toggle = Color3.fromHex("#3B82F6"),
+    Slider = Color3.fromHex("#60A5FA"),
+    Checkbox = Color3.fromHex("#3B82F6"),
+    ElementBackground = Color3.fromHex("#0F1E3D"),
     ElementBackgroundTransparency = 0,
-    PanelBackground = Color3.fromHex("#0a0000"),
+    PanelBackground = Color3.fromHex("#030712"),
     PanelBackgroundTransparency = 0.95,
 }
-WindUI:AddTheme(RedTheme)
-WindUI:SetTheme("VeroxRed")
+WindUI:AddTheme(BlueTheme)
+WindUI:SetTheme("MoonVexBlue")
 
 -- ============ HELPERS ============
 local function hrp()
@@ -53,7 +53,7 @@ end
 local function spawnLoop(fn)
     local co = coroutine.create(function()
         local ok, err = pcall(fn)
-        if not ok then warn("[Verox] " .. tostring(err)) end
+        if not ok then warn("[MoonVex] " .. tostring(err)) end
     end)
     coroutine.resume(co)
     return co
@@ -116,18 +116,18 @@ end)
 
 -- ============ WINDOW ============
 local Window = WindUI:CreateWindow({
-    Title = "Verox Hub",
-    Author = "Verox | Ninja Legends v2",
+    Title = "MoonVex Hub",
+    Author = "MoonVex | Ninja Legends v2",
     Icon = "rbxassetid://127808655828763",
     IconThemed = true,
-    Folder = "VeroxHub",
+    Folder = "MoonVexHub",
     Size = UDim2.fromOffset(640, 560),
     Transparent = true,
-    Theme = "VeroxRed",
+    Theme = "MoonVexBlue",
     User = {
         Enabled = true,
         Anonymous = true,
-        Callback = function() notify("Verox Hub", "Ninja Legends Autofarm v2", "info", 3) end,
+        Callback = function() notify("MoonVex Hub", "Ninja Legends Autofarm v2", "info", 3) end,
     },
     Topbar = {Height = 52, ButtonsType = "Default"},
     SideBarWidth = 190,
@@ -776,8 +776,8 @@ MiscTab:Button({
 local StatusTab = Window:Tab({Title = "Status", Icon = "activity"})
 
 StatusTab:Paragraph({
-    Title = "Verox Hub",
-    Content = "Ninja Legends Autofarm v2 | Red Theme",
+    Title = "MoonVex Hub",
+    Content = "Ninja Legends Autofarm v2 | Blue Theme",
 })
 
 StatusTab:Button({
@@ -797,7 +797,7 @@ StatusTab:Button({
         for k in pairs(State.petToggles) do
             State.petToggles[k] = false
         end
-        notify("Verox", "All loops stopped", "check", 3)
+        notify("MoonVex", "All loops stopped", "check", 3)
     end,
 })
 
@@ -812,5 +812,5 @@ StatusTab:Button({
 -- =====================================================================
 --   LOADED
 -- =====================================================================
-notify("Verox Hub", "Ninja Legends Autofarm v2 loaded!", "check", 5)
-print("[Verox] Ninja Legends Autofarm v2 successfully loaded.")
+notify("MoonVex Hub", "Ninja Legends Autofarm v2 loaded!", "check", 5)
+print("[MoonVex] Ninja Legends Autofarm v2 successfully loaded.")
