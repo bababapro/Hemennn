@@ -1,4 +1,4 @@
--- KRYVEX // AFK - Custom Red Panel UI
+-- MOONVEX // AFK - Custom Red Panel UI
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
